@@ -1,5 +1,5 @@
 name: Third-Party Module Lead
-description: Submit a public third-party TALYX module repository and GitHub Release for review.
+description: Submit a public third-party TalyxTerminal module repository and GitHub Release for review.
 title: "[Module] <module-name>"
 labels:
   - third-party-module
@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form to submit a **full third-party TALYX module** hosted in your own public repository.
+        Use this form to submit a **full third-party TalyxTerminal module** hosted in your own public repository.
         For lightweight indicators, strategies, signals, allocations, or screeners, please open a Pull Request under `items/` instead.
 
   - type: input

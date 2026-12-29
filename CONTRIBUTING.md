@@ -1,6 +1,8 @@
-# Contributing to TALYX Community (`tt-community`)
+# Contributing to TalyxTerminal Community (`tt-community`)
 
-Thank you for sharing indicators, strategies, signals, allocations, and screeners with the TALYX community!
+Thank you for sharing indicators, strategies, signals, allocations, and screeners with the [TalyxTerminal](https://github.com/TalyxTerminal/TalyxTerminal) community!
+
+You only need to add or update your folder under `items/<id>/` — `CATALOG.md`, `CATALOG.zh-CN.md`, and `index.json` are generated automatically by GitHub Actions after merge.
 
 This guide covers the exact structure, metadata schema, screenshot rules, security checks, and local testing commands required for every Pull Request.
 

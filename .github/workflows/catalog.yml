@@ -51,7 +51,10 @@ jobs:
       - name: Build catalog/index.json from committed main items
         run: python scripts/build_catalog.py --no-write-items --item-commit git --out-index catalog/index.json
 
-      - name: Publish index.json to catalog branch
+      - name: Render auto-generated bilingual CATALOG pages
+        run: python scripts/render_catalog_md.py --index catalog/index.json --out-dir catalog
+
+      - name: Publish index.json and CATALOG pages to catalog branch
         env:
           MAIN_SHA: ${{ github.sha }}
         run: |
@@ -60,6 +63,8 @@ jobs:
           trap 'rm -rf "$WORK_DIR"' EXIT
 
           cp catalog/index.json "$WORK_DIR/index.json"
+          cp catalog/CATALOG.md "$WORK_DIR/CATALOG.md"
+          cp catalog/CATALOG.zh-CN.md "$WORK_DIR/CATALOG.zh-CN.md"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -73,10 +78,12 @@ jobs:
           fi
 
           cp "$WORK_DIR/index.json" ./index.json
-          git add index.json
+          cp "$WORK_DIR/CATALOG.md" ./CATALOG.md
+          cp "$WORK_DIR/CATALOG.zh-CN.md" ./CATALOG.zh-CN.md
+          git add index.json CATALOG.md CATALOG.zh-CN.md
           if git diff --cached --quiet; then
-            echo "catalog/index.json is unchanged; skipping push."
+            echo "catalog artifacts are unchanged; skipping push."
           else
-            git commit -m "Update catalog index for ${MAIN_SHA:0:12}"
+            git commit -m "Update catalog index and pages for ${MAIN_SHA:0:12}"
             git push origin HEAD:refs/heads/catalog
           fi
