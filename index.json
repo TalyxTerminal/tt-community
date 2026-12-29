@@ -1,0 +1,1951 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T17:05:54Z",
+  "items": [
+    {
+      "id": "all-weather-portfolio",
+      "module": "quant",
+      "category": "allocation",
+      "official": true,
+      "featured": 4,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us"
+      ],
+      "tags": [
+        "all-weather",
+        "static-weights",
+        "multi-asset",
+        "etf",
+        "rebalance"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "All Weather Macro Portfolio",
+          "summary": "Classic Ray Dalio All Weather quarterly rebalanced ETF allocation: 30% SPY, 40% TLT, 15% IEF, 7.5% GLD, and 7.5% DBC with editable target weight parameters."
+        },
+        "zh-CN": {
+          "title": "全天候宏观资产配置（All Weather）",
+          "summary": "经典全天候季度再平衡 ETF 组合：30% US:SPY、40% US:TLT、15% US:IEF、7.5% US:GLD 与 7.5% US:DBC，支持在参数面板直接微调目标配比。"
+        }
+      },
+      "itemCommit": "af6ea98b2da006b34da11e30ab322015ae5b88f3",
+      "detail": {
+        "path": "items/all-weather-portfolio/item.json",
+        "sha256": "b4bc776845d3b64f3552bae7a7ff3b231df7084c47f73f3c91b1c8701a3a0805",
+        "size": 3520
+      },
+      "readmes": {
+        "en": {
+          "path": "items/all-weather-portfolio/README.en.md",
+          "sha256": "da7b0607ab5343e2116edc67cba88473eab66dc4b00551dd7d2f2875c85d4ed2",
+          "size": 1844
+        },
+        "zh-CN": {
+          "path": "items/all-weather-portfolio/README.zh-CN.md",
+          "sha256": "795e3f73eca0b1b4ca45570c14e5fa5b73ee1e1fd4c440b2965651cb1146f736",
+          "size": 1663
+        }
+      },
+      "preview": {
+        "path": "items/all-weather-portfolio/preview.webp",
+        "sha256": "940c17b60efccadd42195cacfb4358dffe83b4be9561c895ca8af71f43571721",
+        "size": 41750
+      },
+      "previewLight": {
+        "path": "items/all-weather-portfolio/preview-light.webp",
+        "sha256": "706475d93a49ab58c89e45d363ed1effc93f87c13610a53be330fa5d93a67bda",
+        "size": 43096
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "amihud-illiquidity-factor",
+      "module": "quant",
+      "category": "signal",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "cn",
+        "us"
+      ],
+      "tags": [
+        "liquidity",
+        "amihud",
+        "microstructure",
+        "cross-sectional",
+        "formula"
+      ],
+      "updatedAt": "2026-12-30",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Amihud 20-Day Illiquidity Factor",
+          "summary": "Cross-sectional rank of 20-day rolling absolute daily return divided by dollar volume ($amount), measuring price impact per unit of trading turnover."
+        },
+        "zh-CN": {
+          "title": "Amihud 20 日非流动性因子",
+          "summary": "公式模式经典微观结构因子：计算 20 日滚动日收益率绝对值除以成交额（$amount）的横截面非流动性排名，默认覆盖 15 只 A 股代表池并兼容美股。"
+        }
+      },
+      "itemCommit": "af6ea98b2da006b34da11e30ab322015ae5b88f3",
+      "detail": {
+        "path": "items/amihud-illiquidity-factor/item.json",
+        "sha256": "8e60122365d223693ff728ace7bcc0ce9286bc437c79d9301f05ae10e7d2872a",
+        "size": 3846
+      },
+      "readmes": {
+        "en": {
+          "path": "items/amihud-illiquidity-factor/README.en.md",
+          "sha256": "8e63cf9c67ef71f4aa60dfebd14f851625fdb5ed4a3879824458fa24f08b6c9f",
+          "size": 1575
+        },
+        "zh-CN": {
+          "path": "items/amihud-illiquidity-factor/README.zh-CN.md",
+          "sha256": "5e11a9100b10827b7aee54783e1a3ec22da8233fcce15a512191da5d6876d1b5",
+          "size": 1445
+        }
+      },
+      "preview": {
+        "path": "items/amihud-illiquidity-factor/preview.webp",
+        "sha256": "a424fd282d49f6e04e83b9777a2b40cbb0ab0344137d4a823e50a35eb25c34fc",
+        "size": 72714
+      },
+      "previewLight": {
+        "path": "items/amihud-illiquidity-factor/preview-light.webp",
+        "sha256": "ac8fafbc4c603c776a26cc2e4ed55a46609576bafe2081edaa492f4efc40d2aa",
+        "size": 74260
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "ashare-pit-quality-value",
+      "module": "quant",
+      "category": "strategy",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "cn"
+      ],
+      "tags": [
+        "a-share",
+        "fundamentals",
+        "pit",
+        "quality",
+        "value",
+        "rotation"
+      ],
+      "updatedAt": "2026-12-30",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "A-Share PIT Quality-Value Rotation",
+          "summary": "Monthly equal-weight China A-share blue-chip rotation selecting top stocks by strictly point-in-time ROE and earnings yield while respecting T+1, lot size, and long-only rules."
+        },
+        "zh-CN": {
+          "title": "A 股无未来 PIT 质量价值月度轮动",
+          "summary": "在 15 只沪深 300 高流动性蓝筹代表池中，每月使用严格无未来 PIT ROE 与市盈率倒数综合打分精选前 N 只等权轮动，完整遵守 A 股 T+1、百股整手与无做空规则。"
+        }
+      },
+      "itemCommit": "af6ea98b2da006b34da11e30ab322015ae5b88f3",
+      "detail": {
+        "path": "items/ashare-pit-quality-value/item.json",
+        "sha256": "ee0736b17547b09eb45b1d6be35375dfca55070dab4b61dd4a1882a4a71aa7c4",
+        "size": 4096
+      },
+      "readmes": {
+        "en": {
+          "path": "items/ashare-pit-quality-value/README.en.md",
+          "sha256": "75e98df72bd3c90bb49bc3ea47978e49f0c474f532c77368ebde77c47af56e55",
+          "size": 2513
+        },
+        "zh-CN": {
+          "path": "items/ashare-pit-quality-value/README.zh-CN.md",
+          "sha256": "4bd4a21a96f108b70609b5a17de71b8da6932ffc08edc813bf34c50f1daf5bcf",
+          "size": 2361
+        }
+      },
+      "preview": {
+        "path": "items/ashare-pit-quality-value/preview.webp",
+        "sha256": "1812805d85de9595a657c793ddb7dcf09cce8a6299d62cd9b84d5a4cd6b66dcf",
+        "size": 94702
+      },
+      "previewLight": {
+        "path": "items/ashare-pit-quality-value/preview-light.webp",
+        "sha256": "65f2f9459f3eed7b52093867727da2baa6eb583b45573dbb7281fedcc61e155c",
+        "size": 93628
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "ashare-vcp-pullback-script",
+      "module": "market",
+      "category": "screener",
+      "official": true,
+      "featured": 52,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "cn"
+      ],
+      "tags": [
+        "vcp",
+        "pullback",
+        "a-shares",
+        "volatility-contraction",
+        "volume",
+        "script"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "A-Share VCP Low-Volume Pullback",
+          "summary": "Python script screening A-shares in a medium-term uptrend with 10-day volatility contraction vs. prior 30 days and a 3-day low-volume pullback near SMA20."
+        },
+        "zh-CN": {
+          "title": "A 股波动收窄缩量回踩脚本",
+          "summary": "Python 筛选脚本：定位中期均线多头排列、近 10 日波动率较前 30 日明显收窄、且近 3 日缩量回踩 20 日均线的 A 股标的。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/ashare-vcp-pullback-script/item.json",
+        "sha256": "4c1ce88bb2702da3d87c3faca4d64c5ea3736a53c2710431f23e522f999e1553",
+        "size": 2499
+      },
+      "readmes": {
+        "en": {
+          "path": "items/ashare-vcp-pullback-script/README.en.md",
+          "sha256": "e185aaee12c26072adf1c3585488aa89d8c55b11d8fc97485853a4ce6f180ed5",
+          "size": 1861
+        },
+        "zh-CN": {
+          "path": "items/ashare-vcp-pullback-script/README.zh-CN.md",
+          "sha256": "16bb0f4f20f0760c6f815c697130542058ece39c90b79625eb0132c4536ac91f",
+          "size": 1702
+        }
+      },
+      "preview": null,
+      "previewLight": null,
+      "ruleSnippet": "Scope: CN A-shares (1D · Python script)\nSMA20 > SMA60 > SMA120 (rising) · not ST/halted\n10D vol < 75% prior 30D · 3D low-vol MA20 pullback"
+    },
+    {
+      "id": "auto-rsi-divergence",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "rsi",
+        "divergence",
+        "oscillator",
+        "reversal"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Auto RSI Divergence",
+          "summary": "RSI oscillator that automatically detects swing pivots and draws regular and optional hidden bullish/bearish divergence lines and labels."
+        },
+        "zh-CN": {
+          "title": "RSI 自动背离检测",
+          "summary": "在 RSI 副图上自动识别摆动高低点，实时连线并标注常规顶背离、底背离及可选隐藏背离。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/auto-rsi-divergence/item.json",
+        "sha256": "98cc838e5a368b842e4083047844488a0725c66c68fb47848fd8adcf30301bae",
+        "size": 2419
+      },
+      "readmes": {
+        "en": {
+          "path": "items/auto-rsi-divergence/README.en.md",
+          "sha256": "82a1e645c79c018d6609797b10d9830444b67c43568e0c20c0b21f71fcfc8b6e",
+          "size": 869
+        },
+        "zh-CN": {
+          "path": "items/auto-rsi-divergence/README.zh-CN.md",
+          "sha256": "cab302bfc0e16720f77529b39d566ac3bdb7a75c92972074c27bf108d1671c99",
+          "size": 798
+        }
+      },
+      "preview": {
+        "path": "items/auto-rsi-divergence/preview.webp",
+        "sha256": "aebd80747ce0a024d43b24132fe17bf1a6d7e449d47d8b7b7b500c3dfa840a85",
+        "size": 45826
+      },
+      "previewLight": {
+        "path": "items/auto-rsi-divergence/preview-light.webp",
+        "sha256": "ec865cc65a5d241c1e14d0dee38a9df874c5ac7fa157b6b36e4001d925fe00bc",
+        "size": 47128
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "chandelier-atr-exit",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "chandelier",
+        "atr",
+        "trailing-stop",
+        "volatility",
+        "trend"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Chandelier ATR Exit",
+          "summary": "ATR-based trailing stop hung from rolling highest highs and lowest lows with automatic long/short regime flips."
+        },
+        "zh-CN": {
+          "title": "吊灯 ATR 动态追踪止损",
+          "summary": "基于滚动最高/最低价加减 N 倍 ATR 构建的吊灯追踪止损线，自动随趋势棘轮抬升并标出多空翻转点。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/chandelier-atr-exit/item.json",
+        "sha256": "f5f292781e0daaa3aca09b31107104eed1ed6616f2b2b5151e8db783adc59abb",
+        "size": 2081
+      },
+      "readmes": {
+        "en": {
+          "path": "items/chandelier-atr-exit/README.en.md",
+          "sha256": "96c516966a24ba9fc632b5c5003474e5674e66a3a591a5e5a205db3f63d2fdd8",
+          "size": 868
+        },
+        "zh-CN": {
+          "path": "items/chandelier-atr-exit/README.zh-CN.md",
+          "sha256": "283838623391c9e616f588a3c29b5388721e42f6e7da60511b4aa5bffc22d0e3",
+          "size": 874
+        }
+      },
+      "preview": {
+        "path": "items/chandelier-atr-exit/preview.webp",
+        "sha256": "9754cb3bbdbf3e49f5c24a2d275305541035f88156b74cf030e636f11b77014c",
+        "size": 41982
+      },
+      "previewLight": {
+        "path": "items/chandelier-atr-exit/preview-light.webp",
+        "sha256": "e55ec4a4d0fdb1288c70366cbbd94bdbc6330d6b660ede6c26dc64a4037e6357",
+        "size": 42508
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "connors-rsi2-pullback",
+      "module": "quant",
+      "category": "strategy",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us",
+        "cn"
+      ],
+      "tags": [
+        "mean-reversion",
+        "rsi",
+        "timing",
+        "pullback",
+        "long-only"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Connors RSI(2) Trend Pullback",
+          "summary": "Long-only single-asset timing strategy that buys extreme 2-day RSI oversold pullbacks above the 200-day SMA and exits when price reclaims the 5-day SMA."
+        },
+        "zh-CN": {
+          "title": "Connors 2 日 RSI 趋势回调择时",
+          "summary": "单标的纯多头择时策略：仅在价格站上 200 日均线且 2 日 RSI 跌破 10 时低吸，收盘重回 5 日均线上方平仓，并输出指标线供图表研究图层叠加。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/connors-rsi2-pullback/item.json",
+        "sha256": "707c761bbc38c76529f3f84962b1bccd2efb4265ee6077121ac21166ad12ddcd",
+        "size": 3755
+      },
+      "readmes": {
+        "en": {
+          "path": "items/connors-rsi2-pullback/README.en.md",
+          "sha256": "400f4f5486c4543dcec3fefbe3948099988f5ce1f304accfb64f9f290a2fcd5d",
+          "size": 1819
+        },
+        "zh-CN": {
+          "path": "items/connors-rsi2-pullback/README.zh-CN.md",
+          "sha256": "3854a4ed120ac94a06a538680eeec1b573f94747e7aa4106c760c2b3c12642cf",
+          "size": 1676
+        }
+      },
+      "preview": {
+        "path": "items/connors-rsi2-pullback/preview.webp",
+        "sha256": "8325f5994bc5fb57f90cf27f54e9fe825d3afcc0e0cfef627c9639cc4a730a7f",
+        "size": 58620
+      },
+      "previewLight": {
+        "path": "items/connors-rsi2-pullback/preview-light.webp",
+        "sha256": "2c1fda3818b8718b61fb4887a28d308f6b96fc298ff7a236c80651d73ab498ab",
+        "size": 60692
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "dual-momentum-gem",
+      "module": "quant",
+      "category": "strategy",
+      "official": true,
+      "featured": 2,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us"
+      ],
+      "tags": [
+        "momentum",
+        "rotation",
+        "etf",
+        "dual-momentum",
+        "multi-file"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Global Equities Dual Momentum (GEM)",
+          "summary": "Multi-file monthly ETF rotation combining 12-month relative equity momentum (SPY vs VEU) with an absolute trend filter against SHY and defensive rotation into AGG."
+        },
+        "zh-CN": {
+          "title": "全球股票双动量轮动（GEM）",
+          "summary": "多文件月度 ETF 轮动策略：比较标普 500（SPY）与国际股票（VEU）12 个月相对动量，并以短债（SHY）作为绝对动量门槛，弱势期切换至综合债券（AGG）。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/dual-momentum-gem/item.json",
+        "sha256": "8f2a3c978c2a3f0aee6961118e4683b07aeebfc38557d3a4431df51e5c89891b",
+        "size": 3088
+      },
+      "readmes": {
+        "en": {
+          "path": "items/dual-momentum-gem/README.en.md",
+          "sha256": "f6933639d7dfbdc32007f1642a859e514bd2ddbe41a145aef322e04979b33cc0",
+          "size": 1980
+        },
+        "zh-CN": {
+          "path": "items/dual-momentum-gem/README.zh-CN.md",
+          "sha256": "b1661f24f9047607e98dc60c2b6595d3bcdc05ea9e0d3da887051c94a71ed63c",
+          "size": 1946
+        }
+      },
+      "preview": {
+        "path": "items/dual-momentum-gem/preview.webp",
+        "sha256": "eb047120a9e8a54a6e468126b233c528aa1ea546aadcde2656b4ca0722fc1efc",
+        "size": 80840
+      },
+      "previewLight": {
+        "path": "items/dual-momentum-gem/preview-light.webp",
+        "sha256": "ec89913904d193ab7bd00268cf1bfef73688704619f50a19c8f15344bf1c101b",
+        "size": 77618
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "dynamic-pivot-sr-zones",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "support-resistance",
+        "pivots",
+        "zones",
+        "price-action"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Dynamic Pivot S/R Zones",
+          "summary": "Clusters confirmed multi-swing highs and lows into adaptive horizontal support and resistance zones ranked by touch count and proximity."
+        },
+        "zh-CN": {
+          "title": "动态摆动支撑阻力区带",
+          "summary": "自动聚合成交密集的多重摆动高低点，按触碰次数与当前价格位置动态绘制关键支撑与阻力水平区带。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/dynamic-pivot-sr-zones/item.json",
+        "sha256": "2343ca8cd3efd8756b6f83fdfdbf4390d3becff36e250386dd889727c4e47a73",
+        "size": 2125
+      },
+      "readmes": {
+        "en": {
+          "path": "items/dynamic-pivot-sr-zones/README.en.md",
+          "sha256": "06224631481775ecfd95d88e67ad0809db42c1ebabe3656e728b87dc27daf776",
+          "size": 1011
+        },
+        "zh-CN": {
+          "path": "items/dynamic-pivot-sr-zones/README.zh-CN.md",
+          "sha256": "2e239840a15c4301ce393225b67a1eceeea047335dc2d8e1455df638f6a25e68",
+          "size": 970
+        }
+      },
+      "preview": {
+        "path": "items/dynamic-pivot-sr-zones/preview.webp",
+        "sha256": "ecc7a8488e0e140a6bdc381b2f7e0cf4b66b140f08a2a40ac8681251940cd5f5",
+        "size": 49146
+      },
+      "previewLight": {
+        "path": "items/dynamic-pivot-sr-zones/preview-light.webp",
+        "sha256": "d1f56a3ba1db3f339e174d9b20f556742f9a1404baa6d6c5e8c064a3cd2b4279",
+        "size": 51298
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "fvg-swing-structure",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal",
+        "crypto",
+        "fx"
+      ],
+      "tags": [
+        "fvg",
+        "market-structure",
+        "bos",
+        "choch",
+        "price-action"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Fair Value Gap & Swing Structure",
+          "summary": "Detects three-bar Fair Value Gaps extended until price mitigation alongside swing-pivot Break of Structure (BOS) and Change of Character (CHoCH) labels."
+        },
+        "zh-CN": {
+          "title": "公允价值缺口与摆动结构",
+          "summary": "自动绘制延伸至回补为止的三柱公允价值缺口（FVG）区域，并结合摆动高低点标注结构突破（BOS）与趋势转变（CHoCH）。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/fvg-swing-structure/item.json",
+        "sha256": "2467607ed8437f36b7e32393c664ddf21a53e93186e0dbb8150fb74f858d0b5c",
+        "size": 2546
+      },
+      "readmes": {
+        "en": {
+          "path": "items/fvg-swing-structure/README.en.md",
+          "sha256": "3fa639c41c9cb48c4868271c47eedd96499d81adc58eb5c5b924f1dfe9b62762",
+          "size": 997
+        },
+        "zh-CN": {
+          "path": "items/fvg-swing-structure/README.zh-CN.md",
+          "sha256": "3280ad5818d724d5beaebef8e33f6ea84164842cd31af220f26260464a371fcf",
+          "size": 951
+        }
+      },
+      "preview": {
+        "path": "items/fvg-swing-structure/preview.webp",
+        "sha256": "32a82c62163ef3eaf4be6d40e045e4ab729dd86f729bb9155ab97e1ebf31f607",
+        "size": 44590
+      },
+      "previewLight": {
+        "path": "items/fvg-swing-structure/preview-light.webp",
+        "sha256": "2c78ac9465d7e5f5b8aac51eee1a32868ae604bd4e14275504a667aec4c9488e",
+        "size": 46990
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "high-roe-quality-value",
+      "module": "market",
+      "category": "screener",
+      "official": true,
+      "featured": 50,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us"
+      ],
+      "tags": [
+        "value",
+        "quality",
+        "roe",
+        "pe",
+        "fundamentals",
+        "conditions"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "High ROE Quality Value",
+          "summary": "Screen US equities with positive P/E (TTM) up to 18x and ROE (TTM) at or above 15%, grouped by industry."
+        },
+        "zh-CN": {
+          "title": "高 ROE 质量价值选股",
+          "summary": "筛选美股中市盈率（TTM）介于 0 至 18 倍且净资产收益率（TTM）不低于 15% 的标的，按行业分组排序。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/high-roe-quality-value/item.json",
+        "sha256": "35d99aa9f29443efcb573c674c77744ac098b5bb3f77d2100edc8f3b806f5975",
+        "size": 2111
+      },
+      "readmes": {
+        "en": {
+          "path": "items/high-roe-quality-value/README.en.md",
+          "sha256": "b85e2d07e11668e998da30dc4eeb1ecfc84b491aac94118006440475e4563756",
+          "size": 1483
+        },
+        "zh-CN": {
+          "path": "items/high-roe-quality-value/README.zh-CN.md",
+          "sha256": "fcbeeadb468e5574b8367d8ba3553fe40bd7dc730cb5f5a892f0b149da5caa2e",
+          "size": 1409
+        }
+      },
+      "preview": null,
+      "previewLight": null,
+      "ruleSnippet": "Scope: US equities (1D)\npe_ttm between 0..18  AND  roe_ttm >= 0.15\nSort: roe_ttm desc · Group: industry"
+    },
+    {
+      "id": "hull-trend-ribbon",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "hull",
+        "hma",
+        "trend",
+        "ribbon",
+        "moving-average"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Hull Trend Ribbon",
+          "summary": "Dual Hull Moving Average (HMA and lagged HMA) forming a low-lag, green/red color-filled trend ribbon."
+        },
+        "zh-CN": {
+          "title": "赫尔双均线趋势云带",
+          "summary": "由赫尔均线（HMA）及其滞后均线构成低延迟趋势云带，随趋势多空自动切换红绿填充并标注翻转点。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/hull-trend-ribbon/item.json",
+        "sha256": "b60d7c92fc20a2ae918792f46bfea666db6123f7556c57be54981872133b3159",
+        "size": 1703
+      },
+      "readmes": {
+        "en": {
+          "path": "items/hull-trend-ribbon/README.en.md",
+          "sha256": "539630bc3977b2ebe898f288f859caff165a3a5bdbc0ed42f9d156d7c8d563b4",
+          "size": 879
+        },
+        "zh-CN": {
+          "path": "items/hull-trend-ribbon/README.zh-CN.md",
+          "sha256": "a94b8d30602bc6fae19b92b5e19a2db7534021572331b7c50a364ab4d5604a00",
+          "size": 822
+        }
+      },
+      "preview": {
+        "path": "items/hull-trend-ribbon/preview.webp",
+        "sha256": "ec59fc716fe2b5869075f0ed38c1dcca0443053955b2b5cd3bbea3bf904907c5",
+        "size": 43544
+      },
+      "previewLight": {
+        "path": "items/hull-trend-ribbon/preview-light.webp",
+        "sha256": "08a0598459d218c510c24206def94739d43e503de9e20bce98ad07e3cb63a401",
+        "size": 44424
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "impulse-macd",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "macd",
+        "momentum",
+        "filter",
+        "oscillator"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Impulse MACD",
+          "summary": "Zero-zone filtered MACD built from high/low smoothed moving averages and a zero-lag double EMA to suppress sideways whip-saws."
+        },
+        "zh-CN": {
+          "title": "冲量零轴滤波 MACD",
+          "summary": "利用高低点平滑均线构建零轴静默带，结合零滞后双 EMA 过滤震荡期假交叉，突出有效趋势冲量。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/impulse-macd/item.json",
+        "sha256": "084d343f95caa168af445fef54f129a6696bdb03a54599cde8fae798580cc0a5",
+        "size": 1141
+      },
+      "readmes": {
+        "en": {
+          "path": "items/impulse-macd/README.en.md",
+          "sha256": "6920afa80ba32e478eeda237e934245a1766263c909c07d4be6c9f99a579a069",
+          "size": 921
+        },
+        "zh-CN": {
+          "path": "items/impulse-macd/README.zh-CN.md",
+          "sha256": "b6e156b4c97a2c43ce77fd1689f17086de2b7de78250dbeeabea9db35c4662e2",
+          "size": 814
+        }
+      },
+      "preview": {
+        "path": "items/impulse-macd/preview.webp",
+        "sha256": "f4099d004ceafbaab09318043e386d41b78fcec59b30d1704a570ff43743dfb6",
+        "size": 42608
+      },
+      "previewLight": {
+        "path": "items/impulse-macd/preview-light.webp",
+        "sha256": "16b953cbbb385cf251fbb808c6f68678a345fef6f8275f71d77e3c684ba4b3f4",
+        "size": 40968
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "liquidity-sweep-levels",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal",
+        "crypto",
+        "fx"
+      ],
+      "tags": [
+        "liquidity",
+        "sweep",
+        "equal-highs",
+        "reversal",
+        "price-action"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Liquidity Sweep Levels",
+          "summary": "Tracks resting swing and equal high/low liquidity levels and flags wick-pierce reclaim sweep reversals."
+        },
+        "zh-CN": {
+          "title": "流动性扫损反转位",
+          "summary": "自动识别摆动高低点与等高/等低点流动性位置，在影线刺穿并收回时标注扫损反转信号。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/liquidity-sweep-levels/item.json",
+        "sha256": "fcfa39eec96340fbd33ba2febfbed151663d2257c83fffc83bfc36ff0240db7f",
+        "size": 1944
+      },
+      "readmes": {
+        "en": {
+          "path": "items/liquidity-sweep-levels/README.en.md",
+          "sha256": "e6fe7cb948f7e0dd7a5da7f6bd3675e2459b3a7718e115c3471cfaeca4cd66d3",
+          "size": 1133
+        },
+        "zh-CN": {
+          "path": "items/liquidity-sweep-levels/README.zh-CN.md",
+          "sha256": "a0f8c0f76936cdf729685c9fa270480d42f3e81714961a572d9295cb7d5b8da0",
+          "size": 1140
+        }
+      },
+      "preview": {
+        "path": "items/liquidity-sweep-levels/preview.webp",
+        "sha256": "1d3e01e12622e58e80d94707fab38fa4f6e2b278e0c97aa16d727604e620e763",
+        "size": 38250
+      },
+      "previewLight": {
+        "path": "items/liquidity-sweep-levels/preview-light.webp",
+        "sha256": "f3e621e4dbff976cf1664bfd0c6c47e4e65f9e382ef5fbdd908889893c04b9da",
+        "size": 38566
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "low-vol-momentum-blend",
+      "module": "quant",
+      "category": "allocation",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal",
+        "us"
+      ],
+      "tags": [
+        "momentum",
+        "low-volatility",
+        "inverse-volatility",
+        "rotation",
+        "multi-asset"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Low-Volatility Positive Momentum Blend",
+          "summary": "Monthly multi-asset ETF allocator that selects the top half of assets with positive 6-month momentum (skipping the last 5 days) and weights survivors by inverse volatility."
+        },
+        "zh-CN": {
+          "title": "低波正动量混合资产配置",
+          "summary": "多资产 ETF 月度轮动配置：先剔除绝对动量为负的资产，仅保留动量排名前半组的强势资产，再按滚动波动率倒数加权并约束单资产权重上限。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/low-vol-momentum-blend/item.json",
+        "sha256": "5c6849a39b4821b270d380d9b617e587a228e43669a3d4abd3431b55363fe5bb",
+        "size": 4238
+      },
+      "readmes": {
+        "en": {
+          "path": "items/low-vol-momentum-blend/README.en.md",
+          "sha256": "2d2d3cbf46b1c42ebfd987126e54c66bc05668140461255bd6b972a18e238dd6",
+          "size": 1895
+        },
+        "zh-CN": {
+          "path": "items/low-vol-momentum-blend/README.zh-CN.md",
+          "sha256": "145207c7c130644beb162c3c4165e2e7e47d35a102bc6263151cf0402180ef59",
+          "size": 1838
+        }
+      },
+      "preview": {
+        "path": "items/low-vol-momentum-blend/preview.webp",
+        "sha256": "75f6a5b55896698f91234d76bde8b876c98fa6fc76d1805364b0d20c34a75909",
+        "size": 76566
+      },
+      "previewLight": {
+        "path": "items/low-vol-momentum-blend/preview-light.webp",
+        "sha256": "310688c2c1ca666c605448505b0fc005c80798b6586e793ed5db9ac36d56b945",
+        "size": 79894
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "minervini-trend-template",
+      "module": "market",
+      "category": "screener",
+      "official": true,
+      "featured": 51,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us",
+        "cn"
+      ],
+      "tags": [
+        "trend",
+        "momentum",
+        "minervini",
+        "stage-2",
+        "sma",
+        "formula"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Minervini Trend Template",
+          "summary": "Classic Stage-2 uptrend formula: bullish 50/150/200 SMA alignment, rising 200D SMA, within 25% of 52W high, and top-30% 6M relative strength."
+        },
+        "zh-CN": {
+          "title": "米勒维尼二阶段趋势模板",
+          "summary": "经典成长股二阶段趋势公式：收盘站上 50/150/200 日多头排列均线、200 日线走高、距 52 周高点回撤不超 25% 且半年相对强度前 30%。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/minervini-trend-template/item.json",
+        "sha256": "bdfd05ee0c4e8f84dbd597a650218ec3623e7cb457dd26fbb43ce6bca241e2c5",
+        "size": 2671
+      },
+      "readmes": {
+        "en": {
+          "path": "items/minervini-trend-template/README.en.md",
+          "sha256": "6384447451424e331669890fdd6f66c4851639a1fab52b5790adf6e83627305d",
+          "size": 1596
+        },
+        "zh-CN": {
+          "path": "items/minervini-trend-template/README.zh-CN.md",
+          "sha256": "bed21ab22326a8121fc254c41ab14eba23309f5049074398782eae8c8e1125a2",
+          "size": 1698
+        }
+      },
+      "preview": null,
+      "previewLight": null,
+      "ruleSnippet": "close > sma50 > sma150 > sma200 (20D rising)\nclose >= 0.75 * high252 AND >= 1.30 * low252\nRS(126D) top 30% · not halted"
+    },
+    {
+      "id": "mtf-ema-ribbon",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "mtf",
+        "multi-timeframe",
+        "ema",
+        "ribbon",
+        "trend"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Multi-Timeframe EMA Ribbon",
+          "summary": "Overlays a higher-timeframe fast/medium/slow EMA trend cloud onto the current chart using non-repainting security alignment."
+        },
+        "zh-CN": {
+          "title": "多周期 EMA 趋势云带",
+          "summary": "通过无未来函数跨周期调用，在当前图表叠加可配置或自动匹配大周期的快中慢三线 EMA 趋势云带。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/mtf-ema-ribbon/item.json",
+        "sha256": "db11ce4abe99f2f4568973ce5839f755b997e721f535fc6143dec38ee96b61ad",
+        "size": 1908
+      },
+      "readmes": {
+        "en": {
+          "path": "items/mtf-ema-ribbon/README.en.md",
+          "sha256": "15c365e4b2bca28a36ef59fc33c48f8155ce30db68eb949c599904f74ca7b4ca",
+          "size": 933
+        },
+        "zh-CN": {
+          "path": "items/mtf-ema-ribbon/README.zh-CN.md",
+          "sha256": "acc864f69a1bf2a6dbfb410a9759fee51548b7766c90c164d8c1859c1fb336f4",
+          "size": 891
+        }
+      },
+      "preview": {
+        "path": "items/mtf-ema-ribbon/preview.webp",
+        "sha256": "28cd411cf7320fabdae7e317eedfbb0d1734e8dc54733120ce7e974e4a146446",
+        "size": 40140
+      },
+      "previewLight": {
+        "path": "items/mtf-ema-ribbon/preview-light.webp",
+        "sha256": "fc3e5ed7c029fd73423baa4a19c10d4ca815378f4ee01f2c58742b7afa0328cd",
+        "size": 41496
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "opening-range-breakout",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us",
+        "crypto",
+        "fx"
+      ],
+      "tags": [
+        "orb",
+        "opening-range",
+        "breakout",
+        "targets",
+        "intraday"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Opening Range Breakout",
+          "summary": "Tracks each session's opening high/low range, midpoint, 1x and 2x extension targets, and first directional breakout signals across intraday and daily charts."
+        },
+        "zh-CN": {
+          "title": "开盘区间突破目标线",
+          "summary": "自动锁定每个交易会话开盘区间的上下边界与中轴，并延伸 1 倍/2 倍目标位与首次突破信号，兼顾分钟线与日线周期。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/opening-range-breakout/item.json",
+        "sha256": "1570055b3d558ce876edc58f801c84d2495eaa01495758bd82be4b60c999fb6c",
+        "size": 2306
+      },
+      "readmes": {
+        "en": {
+          "path": "items/opening-range-breakout/README.en.md",
+          "sha256": "0b08230396b6db79654d1f29406b843c3a4fe03d17c7e38b5dc46718d2684a8c",
+          "size": 1107
+        },
+        "zh-CN": {
+          "path": "items/opening-range-breakout/README.zh-CN.md",
+          "sha256": "509e41f4693f22e6d2576ad4c76894d25e15c5daf2230db858d776f8b7b079eb",
+          "size": 1079
+        }
+      },
+      "preview": {
+        "path": "items/opening-range-breakout/preview.webp",
+        "sha256": "55cc050883cf035f29888e6ba75ffbd1d143007aef8d628884e3ed50d7c62dba",
+        "size": 41856
+      },
+      "previewLight": {
+        "path": "items/opening-range-breakout/preview-light.webp",
+        "sha256": "8d9a17f465e753c6a122371ec398b2fa028ea5449531b352307ec99e32b4f628",
+        "size": 42540
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "perp-funding-oi-crowding",
+      "module": "quant",
+      "category": "signal",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "crypto"
+      ],
+      "tags": [
+        "perpetual",
+        "funding-rate",
+        "open-interest",
+        "crowding",
+        "reversal",
+        "formula"
+      ],
+      "updatedAt": "2026-12-30",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Perpetual Funding & Open Interest Crowding Reversal",
+          "summary": "Crypto perpetual contrarian factor combining extreme funding rates ($funding_rate) and directional open interest expansion ($open_interest) to fade overcrowded positioning."
+        },
+        "zh-CN": {
+          "title": "永续资金费率与持仓量拥挤反转因子",
+          "summary": "加密永续专属公式因子：结合真实资金费率极值（$funding_rate）与方向性持仓量扩张（$open_interest）识别杠杆拥挤筹码并做横截面反转。"
+        }
+      },
+      "itemCommit": "af6ea98b2da006b34da11e30ab322015ae5b88f3",
+      "detail": {
+        "path": "items/perp-funding-oi-crowding/item.json",
+        "sha256": "5d21d05ba1ef62b2a366799c909b23bdac6f49d61b0b39122119b2c5f9d14ac5",
+        "size": 4336
+      },
+      "readmes": {
+        "en": {
+          "path": "items/perp-funding-oi-crowding/README.en.md",
+          "sha256": "0e63be0164836e44c4cafbdf21fb1486d57ab00ff21c58b453b51d1b1abd06ae",
+          "size": 2204
+        },
+        "zh-CN": {
+          "path": "items/perp-funding-oi-crowding/README.zh-CN.md",
+          "sha256": "44a0e5f976dbee9aef9067e7b699868ab5cc5dcf5e8eb7b2ac385baf09e41ee6",
+          "size": 1938
+        }
+      },
+      "preview": {
+        "path": "items/perp-funding-oi-crowding/preview.webp",
+        "sha256": "2969d7504e221b8f0e2fef9692f45ab5c7a03284a8046b45168015f2ad78a1f5",
+        "size": 55830
+      },
+      "previewLight": {
+        "path": "items/perp-funding-oi-crowding/preview-light.webp",
+        "sha256": "9a1e2cf445f9fd8877428a5e193be0a4232bb4db52be451c2535badd2f410b85",
+        "size": 56602
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "perp-funding-trend-filter",
+      "module": "quant",
+      "category": "strategy",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "crypto"
+      ],
+      "tags": [
+        "perpetual",
+        "funding-rate",
+        "trend",
+        "crypto",
+        "risk-filter"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Perpetual Trend with Funding Crowding Filter",
+          "summary": "4-hour BTC USDT perpetual EMA trend strategy that continuously throttles leverage and blocks crowded chases whenever real 8-hour funding rates reach extremes."
+        },
+        "zh-CN": {
+          "title": "永续合约趋势与资金费率拥挤过滤",
+          "summary": "基于 4 小时 BTC USDT 永续合约的均线趋势策略：实时读取真实 8 小时资金费率，在多空极端拥挤时自动降仓并过滤追高/杀跌。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/perp-funding-trend-filter/item.json",
+        "sha256": "057b1f9f095092583c4ccc249de65ca48b1b0fb48b85d4616aaeab6ffa14a811",
+        "size": 4843
+      },
+      "readmes": {
+        "en": {
+          "path": "items/perp-funding-trend-filter/README.en.md",
+          "sha256": "b0250492169c4ca7517ed134c09442bc61d30c8f64b99398030f0342216239d6",
+          "size": 2023
+        },
+        "zh-CN": {
+          "path": "items/perp-funding-trend-filter/README.zh-CN.md",
+          "sha256": "0ed69be8aedb25daabb403c22bcfa7569285ebb4da56dff5791af1360bd7abe3",
+          "size": 1783
+        }
+      },
+      "preview": {
+        "path": "items/perp-funding-trend-filter/preview.webp",
+        "sha256": "37df4c9e1d56db070da852960e5028577747750dce311270cad4307acae46b6d",
+        "size": 61630
+      },
+      "previewLight": {
+        "path": "items/perp-funding-trend-filter/preview-light.webp",
+        "sha256": "d6dd3707a4ea71e9b8106ffa42f2a734b7578ac35f3fdb003ccb74c02ed8dd3c",
+        "size": 63994
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "pit-quality-value-composite",
+      "module": "quant",
+      "category": "signal",
+      "official": true,
+      "featured": 3,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us",
+        "cn"
+      ],
+      "tags": [
+        "fundamentals",
+        "pit",
+        "quality",
+        "value",
+        "composite",
+        "formula"
+      ],
+      "updatedAt": "2026-12-30",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "PIT Quality-Value Composite Factor",
+          "summary": "Equal-weighted cross-sectional rank combining strictly point-in-time TTM ROE (quality) and TTM earnings yield 1 / PE (value) on a liquid 15-stock US large-cap pool."
+        },
+        "zh-CN": {
+          "title": "PIT 质量价值复合因子",
+          "summary": "公式模式复合基本面因子：用严格无未来点时财务字段将 TTM ROE（质量）与盈利收益率 1 / PE（价值）横截面等权排名合成，默认 15 只高流动性美股大盘池。"
+        }
+      },
+      "itemCommit": "af6ea98b2da006b34da11e30ab322015ae5b88f3",
+      "detail": {
+        "path": "items/pit-quality-value-composite/item.json",
+        "sha256": "e8ab01c1530a0d05cef7f1d6aae972916d4d5379b04a05bc38f64e4644766263",
+        "size": 4203
+      },
+      "readmes": {
+        "en": {
+          "path": "items/pit-quality-value-composite/README.en.md",
+          "sha256": "6f7868c3a2cb846a8f420100761cc47abb81d7de2e9af62fb826719f3f0cfa6f",
+          "size": 2419
+        },
+        "zh-CN": {
+          "path": "items/pit-quality-value-composite/README.zh-CN.md",
+          "sha256": "6454307d525ecffe5af08a520e1070a26d0a56bcd76a257dc7d3e3fcf422a9f5",
+          "size": 2240
+        }
+      },
+      "preview": {
+        "path": "items/pit-quality-value-composite/preview.webp",
+        "sha256": "f3bcff7f7918f8876471cebe8e9f2482857a5c9ff2ae1ca327301ea0b17661de",
+        "size": 65074
+      },
+      "previewLight": {
+        "path": "items/pit-quality-value-composite/preview-light.webp",
+        "sha256": "befb0dc00312279b9f27bb6f15875171c39038672a1d42da2124d08b1914dbcf",
+        "size": 67226
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "risk-adjusted-momentum",
+      "module": "quant",
+      "category": "signal",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal",
+        "us",
+        "cn",
+        "crypto"
+      ],
+      "tags": [
+        "momentum",
+        "volatility",
+        "risk-adjusted",
+        "cross-sectional",
+        "formula"
+      ],
+      "updatedAt": "2026-12-30",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Risk-Adjusted Skip-5 Momentum",
+          "summary": "Cross-sectional rank of 60-day momentum skipping the most recent 5-day short-term reversal window, normalized by 60-day realized daily return volatility."
+        },
+        "zh-CN": {
+          "title": "剔除短期反转的风险调整动量",
+          "summary": "公式模式量价因子：计算剔除近 5 日短期反转干扰的 60 日中期动量，除以过去 60 日收益率波动率并进行横截面排名，跨市场通用。"
+        }
+      },
+      "itemCommit": "af6ea98b2da006b34da11e30ab322015ae5b88f3",
+      "detail": {
+        "path": "items/risk-adjusted-momentum/item.json",
+        "sha256": "61153fc208c090a08bde5b8c0a128abf19dc78074142e06e908ab21c9eff5628",
+        "size": 3662
+      },
+      "readmes": {
+        "en": {
+          "path": "items/risk-adjusted-momentum/README.en.md",
+          "sha256": "fe3db3ae7bde91400258eb564eb48263a209cb7d87af5466bc00f46ef0d3d62e",
+          "size": 1502
+        },
+        "zh-CN": {
+          "path": "items/risk-adjusted-momentum/README.zh-CN.md",
+          "sha256": "a36a2d86651f8830cf0fe78ba77847943a64dc39bd010b0f3d19ddaac6d1723c",
+          "size": 1432
+        }
+      },
+      "preview": {
+        "path": "items/risk-adjusted-momentum/preview.webp",
+        "sha256": "f83b744e88368d89dba717dc47384cf55bb39bab8b903d6bb227cc2cee6888c9",
+        "size": 67334
+      },
+      "previewLight": {
+        "path": "items/risk-adjusted-momentum/preview-light.webp",
+        "sha256": "4ab8d5eb78616e411e038e306c189e33e1a251d304459532c00dc4e9c58721f5",
+        "size": 68636
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "squeeze-momentum",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": 1,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "momentum",
+        "volatility",
+        "squeeze",
+        "oscillator"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Squeeze Momentum",
+          "summary": "Bollinger-inside-Keltner volatility compression dots paired with a four-color linear-regression momentum histogram."
+        },
+        "zh-CN": {
+          "title": "布林肯特纳压缩动量",
+          "summary": "以布林带收窄进入肯特纳通道识别波动率压缩，并用四色线性回归动量柱衡量突破方向与强弱。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/squeeze-momentum/item.json",
+        "sha256": "d6692331d06d24e1f19639f0116d1ca520416f6e1d58c5d60e23ebea66976b39",
+        "size": 2086
+      },
+      "readmes": {
+        "en": {
+          "path": "items/squeeze-momentum/README.en.md",
+          "sha256": "0515b48d35bba2bc9b1293c33d509099ce490cf979409c4cb85b7881f7ad230a",
+          "size": 1169
+        },
+        "zh-CN": {
+          "path": "items/squeeze-momentum/README.zh-CN.md",
+          "sha256": "23a57e7bbb69d88ee113ee03eeea130dc60dbd6260498f37606c987b39663797",
+          "size": 1059
+        }
+      },
+      "preview": {
+        "path": "items/squeeze-momentum/preview.webp",
+        "sha256": "73190a71402a34b692bcf533554c809c42d8f2f2b7209da4743875633f52fa55",
+        "size": 44888
+      },
+      "previewLight": {
+        "path": "items/squeeze-momentum/preview-light.webp",
+        "sha256": "162949cfad8c4ecf26c0f3abef5615c00df8b2b55595eae42fb01d6cc0b59970",
+        "size": 45950
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "ssl-trend-channel",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "ssl",
+        "channel",
+        "trend",
+        "moving-average"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "SSL Trend Channel",
+          "summary": "High/low moving-average channel whose upper and lower lines cross and invert fill colors on directional trend flips."
+        },
+        "zh-CN": {
+          "title": "SSL 高低均线趋势通道",
+          "summary": "由最高价均线与最低价均线交叉翻转形成的 SSL 趋势通道，附带多空填色与方向切换圆点。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/ssl-trend-channel/item.json",
+        "sha256": "a70012af67e9e60d8158aa6da882d05d11c4bd5700ec5df5ba66d56a5ca89787",
+        "size": 1471
+      },
+      "readmes": {
+        "en": {
+          "path": "items/ssl-trend-channel/README.en.md",
+          "sha256": "babee4d38f4d41f5a8d135ecacd16ade1b7ead3f2fa2656bcfc51a622abeef6a",
+          "size": 801
+        },
+        "zh-CN": {
+          "path": "items/ssl-trend-channel/README.zh-CN.md",
+          "sha256": "1d1ad113acfc81ceeb52ec2cd2c21760aa63dbdf7bae2e30553df0eabd0bae63",
+          "size": 772
+        }
+      },
+      "preview": {
+        "path": "items/ssl-trend-channel/preview.webp",
+        "sha256": "c16fc083b726e3474ab2dfd243164507dc45f1b6fc304b2495fde44922ef7436",
+        "size": 42362
+      },
+      "previewLight": {
+        "path": "items/ssl-trend-channel/preview-light.webp",
+        "sha256": "d2426932e8b24df4902a7f24a074a3aca6af5fa11088a2ed948a77f5ff4c8331",
+        "size": 43804
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "supply-demand-order-blocks",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal",
+        "crypto",
+        "fx"
+      ],
+      "tags": [
+        "order-blocks",
+        "supply-demand",
+        "price-action",
+        "zones"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Supply & Demand Order Blocks",
+          "summary": "Projects the last opposing candle before an ATR-filtered impulsive breakout as an active Demand or Supply block with automatic retest and mitigation states."
+        },
+        "zh-CN": {
+          "title": "供需订单块区域",
+          "summary": "自动捕捉强冲量突破前的最后一根反向 K 线并延伸为需求/供给区块，随行情自动标注回测与失效状态。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/supply-demand-order-blocks/item.json",
+        "sha256": "046513b278f471d682cfd8607f3a507293aa057c65cf5dc3625e626372aea2c6",
+        "size": 2583
+      },
+      "readmes": {
+        "en": {
+          "path": "items/supply-demand-order-blocks/README.en.md",
+          "sha256": "bbcacd5d66a458eb02b0c29b6d2899d88d7d88af0da1bc7f96e456ccbe88ebf6",
+          "size": 1069
+        },
+        "zh-CN": {
+          "path": "items/supply-demand-order-blocks/README.zh-CN.md",
+          "sha256": "2bbb2772d377753d1facb9c3a9c6e6ff97f6add0f220b6255a0be5f346c37a5e",
+          "size": 1001
+        }
+      },
+      "preview": {
+        "path": "items/supply-demand-order-blocks/preview.webp",
+        "sha256": "84fead48153835edb9e0b368197af6f3e11320dd5439e6db74cef621784f78b9",
+        "size": 42464
+      },
+      "previewLight": {
+        "path": "items/supply-demand-order-blocks/preview-light.webp",
+        "sha256": "32306e5a36090f940884f51f42b5132ee264ca065ed1abbfe965099978efda48",
+        "size": 46060
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "trend-filtered-risk-parity",
+      "module": "quant",
+      "category": "allocation",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us"
+      ],
+      "tags": [
+        "risk-parity",
+        "trend-filter",
+        "inverse-volatility",
+        "defensive",
+        "etf"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Trend-Filtered Inverse-Volatility Risk Parity",
+          "summary": "Monthly inverse-volatility allocation across SPY, QQQ, TLT, and GLD that automatically routes any risk asset trading below its 200-day moving average into SHY cash equivalents."
+        },
+        "zh-CN": {
+          "title": "趋势过滤逆波动率风险平价",
+          "summary": "月度逆波动率配权组合（SPY、QQQ、TLT、GLD）：自动检测每只风险资产相对长周期均线的趋势状态，跌破均线的风险资产权重即时切入短债 US:SHY 避险。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/trend-filtered-risk-parity/item.json",
+        "sha256": "0fb57c5394ec8baf8a2690d618acf88fc469077ac7bc79d41659d0e3db1beb28",
+        "size": 2826
+      },
+      "readmes": {
+        "en": {
+          "path": "items/trend-filtered-risk-parity/README.en.md",
+          "sha256": "7ac0b82cf20d16512526d0f0ac13e50c705a831a991504f3df876d68b407aacb",
+          "size": 1773
+        },
+        "zh-CN": {
+          "path": "items/trend-filtered-risk-parity/README.zh-CN.md",
+          "sha256": "b7c39c7a72bcab2d1187570c157c9f35499df4b8f64e6f72b8c610423b072a69",
+          "size": 1615
+        }
+      },
+      "preview": {
+        "path": "items/trend-filtered-risk-parity/preview.webp",
+        "sha256": "c6f707167ab3235941e68fa0ba59018c69f3bd8174292deb76f48eb48b3571ac",
+        "size": 68952
+      },
+      "previewLight": {
+        "path": "items/trend-filtered-risk-parity/preview-light.webp",
+        "sha256": "0fe9aa8d41fa51f7c60c58c5b95bdfc0dc80407d679e0af5e516ed7ab47fb663",
+        "size": 71640
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "turtle-atr-breakout",
+      "module": "quant",
+      "category": "strategy",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "crypto",
+        "fx"
+      ],
+      "tags": [
+        "breakout",
+        "donchian",
+        "atr",
+        "trend",
+        "trailing-stop"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Turtle Donchian ATR Breakout",
+          "summary": "Classic 20-day Donchian high breakout with 10-day low exit, ATR inverse-volatility position sizing, native ATR trailing stop, and Chart channel overlays."
+        },
+        "zh-CN": {
+          "title": "海龟唐奇安通道 ATR 突破",
+          "summary": "经典 20 日高点突破开多、10 日低点平仓，按 ATR 倒数动态控制单笔风险敞口并挂接原生 ATR 追踪止损，同时在图表输出上下通道线。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/turtle-atr-breakout/item.json",
+        "sha256": "b16397f7c54b9fb6192e02630341ec925258be255b748174673704d5fd39d5a1",
+        "size": 4105
+      },
+      "readmes": {
+        "en": {
+          "path": "items/turtle-atr-breakout/README.en.md",
+          "sha256": "3d899056421daadfc24630c31806ef919a0d7781b9de440037e97e072f4d3da2",
+          "size": 1814
+        },
+        "zh-CN": {
+          "path": "items/turtle-atr-breakout/README.zh-CN.md",
+          "sha256": "063c5116d9902dd98bb4ebc5758f470b452c27b8c88116b1ea811711f4829190",
+          "size": 1581
+        }
+      },
+      "preview": {
+        "path": "items/turtle-atr-breakout/preview.webp",
+        "sha256": "f145b75946df71bae18c89085e8fa1528b3df29e1fcd131e5032a9e9fa305d37",
+        "size": 53032
+      },
+      "previewLight": {
+        "path": "items/turtle-atr-breakout/preview-light.webp",
+        "sha256": "fa1b5c46816b17ee308f50bee4706d5f7d4a7ed57492d6433c0fa3759dcb5655",
+        "size": 56086
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "vol-targeted-cta-trend",
+      "module": "quant",
+      "category": "strategy",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "us",
+        "crypto"
+      ],
+      "tags": [
+        "cta",
+        "trend",
+        "volatility-targeting",
+        "multi-asset",
+        "etf"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "Volatility-Targeted Multi-Asset CTA Trend",
+          "summary": "Multi-horizon EMA trend ensemble across SPY, QQQ, TLT, and GLD with ex-ante covariance portfolio volatility targeting (12% annualized) and automatic deleveraging."
+        },
+        "zh-CN": {
+          "title": "目标波动率多资产 CTA 趋势组合",
+          "summary": "跨股债金多资产 ETF（SPY、QQQ、TLT、GLD）多周期均线趋势共振，结合组合协方差年化目标波动率（12%）动态缩仓控险。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/vol-targeted-cta-trend/item.json",
+        "sha256": "6367ec6d0dbb25d176da415560a688d0e98685fa05783d5cc9a5c02bb8b0f974",
+        "size": 4163
+      },
+      "readmes": {
+        "en": {
+          "path": "items/vol-targeted-cta-trend/README.en.md",
+          "sha256": "8bbb38d39e092b4beca33659b597fe4d814aa9961e0938ff48ac2bafdebe21c8",
+          "size": 2025
+        },
+        "zh-CN": {
+          "path": "items/vol-targeted-cta-trend/README.zh-CN.md",
+          "sha256": "5763402df08db73da71c6472e97d94b0e14a17bfed936186fd296af073396b97",
+          "size": 1795
+        }
+      },
+      "preview": {
+        "path": "items/vol-targeted-cta-trend/preview.webp",
+        "sha256": "3d4178df6d03897d345896e93e21ee94e6cf0ccd6cf59291d01d5d216e8456ff",
+        "size": 84110
+      },
+      "previewLight": {
+        "path": "items/vol-targeted-cta-trend/preview-light.webp",
+        "sha256": "38d64de576937544536c7dacb5744a8af1095e1c3ebe164c1f6d97fc0a5812a5",
+        "size": 82862
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "vwap-zscore-bands",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal",
+        "us",
+        "crypto"
+      ],
+      "tags": [
+        "vwap",
+        "z-score",
+        "standard-deviation",
+        "bands",
+        "volume"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "VWAP Z-Score Bands",
+          "summary": "Session-anchored VWAP centerline with +/-1, +/-2, and +/-3 volume-weighted standard deviation channels, translucent fills, and Z-score readout."
+        },
+        "zh-CN": {
+          "title": "VWAP 标准差通道",
+          "summary": "按日/周/月会话自动锚定的成交量加权均价（VWAP）中轴，叠加 ±1σ / ±2σ / ±3σ 成交量加权标准差通道与浅色分层填充。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/vwap-zscore-bands/item.json",
+        "sha256": "8b1faf06bd9b559584addb3f440667092b098532770d2216dd5319900c24a74b",
+        "size": 2682
+      },
+      "readmes": {
+        "en": {
+          "path": "items/vwap-zscore-bands/README.en.md",
+          "sha256": "2da724281672dad28ab3f870726f27ca1396e17f6fb37a18593c31a8b3630c3a",
+          "size": 922
+        },
+        "zh-CN": {
+          "path": "items/vwap-zscore-bands/README.zh-CN.md",
+          "sha256": "99c89b8626bbdf06e77e2b9710cbf55f731dea6849a8500fffa43527c9214fb0",
+          "size": 912
+        }
+      },
+      "preview": {
+        "path": "items/vwap-zscore-bands/preview.webp",
+        "sha256": "bf67d48b5598e90861d293fc320c0c02b8ab3791b266e72c14eeba5a524931a8",
+        "size": 66478
+      },
+      "previewLight": {
+        "path": "items/vwap-zscore-bands/preview-light.webp",
+        "sha256": "4dae8899bf8ce1a820df43a732a5d0311b7dec8ee55af28f3fd5c50c32c9a427",
+        "size": 66268
+      },
+      "ruleSnippet": null
+    },
+    {
+      "id": "wavetrend-oscillator",
+      "module": "chart",
+      "category": "indicator",
+      "official": true,
+      "featured": null,
+      "version": "1.0.0",
+      "license": "MIT",
+      "minPlatformVersion": "0.3.0",
+      "author": {
+        "name": "TALYX",
+        "github": "TalyxTerminal"
+      },
+      "domains": [
+        "universal"
+      ],
+      "tags": [
+        "oscillator",
+        "momentum",
+        "overbought-oversold",
+        "crossover"
+      ],
+      "updatedAt": "2026-12-29",
+      "defaultLocale": "en",
+      "locales": {
+        "en": {
+          "title": "WaveTrend Oscillator",
+          "summary": "Double-smoothed typical-price oscillator featuring WT1/WT2 lines, overbought/oversold zones, momentum histogram, and crossover dots."
+        },
+        "zh-CN": {
+          "title": "波浪趋势振荡器",
+          "summary": "基于典型价双重平滑计算的 WT1/WT2 通道，附带超买超卖区域、动量差值柱与金叉死叉圆点。"
+        }
+      },
+      "itemCommit": "045483d6322a8fc060debec3e9fbf25a278ba1d4",
+      "detail": {
+        "path": "items/wavetrend-oscillator/item.json",
+        "sha256": "7cc3adb2cd2502885581be532532cf7759b39a209b507d9282efa71ccd0f7266",
+        "size": 1963
+      },
+      "readmes": {
+        "en": {
+          "path": "items/wavetrend-oscillator/README.en.md",
+          "sha256": "d2e240603637d3fe7db4b2b44696ae3add12413ee962413f5b2fd9cb44d926a9",
+          "size": 934
+        },
+        "zh-CN": {
+          "path": "items/wavetrend-oscillator/README.zh-CN.md",
+          "sha256": "6cadd1e507b3510bd629bb1334839ec2a3dc98f3f7d0c3831b9f9fdaf442f604",
+          "size": 905
+        }
+      },
+      "preview": {
+        "path": "items/wavetrend-oscillator/preview.webp",
+        "sha256": "56619d76182476db9643c8b381f1c116f68fe9aae4bf9f4d78100af339207dcd",
+        "size": 50514
+      },
+      "previewLight": {
+        "path": "items/wavetrend-oscillator/preview-light.webp",
+        "sha256": "0ca7f4951038c60118803ced19a3676c77e443603fa617a8fa2e15d642be1183",
+        "size": 50986
+      },
+      "ruleSnippet": null
+    }
+  ]
+}
