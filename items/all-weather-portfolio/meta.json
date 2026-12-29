@@ -3,7 +3,7 @@
   "module": "quant",
   "category": "allocation",
   "official": true,
-  "featured": null,
+  "featured": 4,
   "version": "1.0.0",
   "license": "MIT",
   "minPlatformVersion": "0.3.0",
