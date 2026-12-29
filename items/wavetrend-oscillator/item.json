@@ -1,0 +1,77 @@
+{
+  "id": "wavetrend-oscillator",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "wavetrend_oscillator"
+  },
+  "files": [
+    {
+      "path": "items/wavetrend-oscillator/files/wavetrend_oscillator.py",
+      "sha256": "134de44c631205f33d59a9ea878e151d09090931fb10faee40aef2bf267bcc9b",
+      "size": 3075
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "channel_length",
+        "default": "10",
+        "description": "EMA period for typical-price baseline and mean absolute deviation."
+      },
+      {
+        "name": "average_length",
+        "default": "21",
+        "description": "EMA smoothing period for the primary WT1 line."
+      },
+      {
+        "name": "signal_length",
+        "default": "4",
+        "description": "SMA smoothing period for the WT2 signal line."
+      },
+      {
+        "name": "ob_level_1",
+        "default": "60.0",
+        "description": "Outer overbought threshold."
+      },
+      {
+        "name": "os_level_1",
+        "default": "-60.0",
+        "description": "Outer oversold threshold."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "channel_length",
+        "default": "10",
+        "description": "典型价基准 EMA 与平均绝对偏差的平滑周期。"
+      },
+      {
+        "name": "average_length",
+        "default": "21",
+        "description": "主波浪线 WT1 的 EMA 平滑周期。"
+      },
+      {
+        "name": "signal_length",
+        "default": "4",
+        "description": "信号线 WT2 的 SMA 平滑周期。"
+      },
+      {
+        "name": "ob_level_1",
+        "default": "60.0",
+        "description": "外侧超买阈值。"
+      },
+      {
+        "name": "os_level_1",
+        "default": "-60.0",
+        "description": "外侧超卖阈值。"
+      }
+    ]
+  }
+}

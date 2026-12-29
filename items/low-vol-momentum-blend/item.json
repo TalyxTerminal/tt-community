@@ -1,0 +1,124 @@
+{
+  "id": "low-vol-momentum-blend",
+  "module": "quant",
+  "category": "allocation",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily adjusted bars for 8 diversified ETFs (US:SPY, US:QQQ, US:IWM, US:EFA, US:TLT, US:IEF, US:GLD, US:VNQ); adaptable to any multi-asset daily pool.",
+    "zh-CN": "需 8 只跨资产 ETF（US:SPY、US:QQQ、US:IWM、US:EFA、US:TLT、US:IEF、US:GLD、US:VNQ）免费 Yahoo 日线复权数据；也可直接替换为任意多资产日线池。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "allocation",
+    "name": "Low-Volatility Positive Momentum Blend",
+    "mode": "code",
+    "entry": "allocation.py",
+    "data": {
+      "symbols": [
+        "US:SPY",
+        "US:QQQ",
+        "US:IWM",
+        "US:EFA",
+        "US:TLT",
+        "US:IEF",
+        "US:GLD",
+        "US:VNQ"
+      ],
+      "timeframe": "1d",
+      "since": "2015-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "currency": "USD",
+      "frequency": "monthly",
+      "lookback": 252,
+      "benchmark": "US:SPY",
+      "risk_free": "zero",
+      "capital": 100000,
+      "mom_window": 126,
+      "skip_recent": 5,
+      "vol_window": 60,
+      "top_fraction": 0.5,
+      "max_asset_weight": 0.4
+    }
+  },
+  "files": [
+    {
+      "path": "items/low-vol-momentum-blend/files/allocation.py",
+      "sha256": "8f0890ea5b832d30bf163471e62ac97fa80a3634a93979ec80eec9fbd26d8697",
+      "size": 4092
+    }
+  ],
+  "methodology": {
+    "en": {
+      "universe": "8 diversified ETFs: US:SPY, US:QQQ, US:IWM, US:EFA, US:TLT, US:IEF, US:GLD, US:VNQ",
+      "period": "2015-01-01 to latest",
+      "timeframe": "1d observations, monthly rebalance with 252-day causal window",
+      "costs": "Default 5 bps one-way ETF rebalance cost; stays in cash when zero assets have positive momentum",
+      "source": "Adaptive Asset Allocation (Butler, Philbrick & Gordillo) — positive momentum filter + inverse-volatility weighting"
+    },
+    "zh-CN": {
+      "universe": "8 只跨资产 ETF：US:SPY、US:QQQ、US:IWM、US:EFA、US:TLT、US:IEF、US:GLD、US:VNQ",
+      "period": "2015-01-01 至最新",
+      "timeframe": "日线收益观测，月度再平衡（252 日因果滚动窗口）",
+      "costs": "默认单边 5 bps 调仓费用；若所有资产绝对动量均为负则自动留存现金",
+      "source": "自适应资产配置（Adaptive Asset Allocation）——正动量筛选叠加逆波动率配权"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "mom_window",
+        "default": "126",
+        "description": "Trailing trading-day window for cumulative momentum return (approx. 6 months)."
+      },
+      {
+        "name": "skip_recent",
+        "default": "5",
+        "description": "Recent bars skipped when measuring momentum to reduce short-term reversal noise."
+      },
+      {
+        "name": "vol_window",
+        "default": "60",
+        "description": "Trailing window for realized return volatility used in inverse-volatility weighting."
+      },
+      {
+        "name": "top_fraction",
+        "default": "0.5",
+        "description": "Top fraction of the universe retained (capped to assets with positive momentum)."
+      },
+      {
+        "name": "max_asset_weight",
+        "default": "0.4",
+        "description": "Maximum weight cap per individual asset after inverse-volatility normalization."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "mom_window",
+        "default": "126",
+        "description": "计算累计绝对动量的滚动交易日窗口（约 6 个月）。"
+      },
+      {
+        "name": "skip_recent",
+        "default": "5",
+        "description": "剔除最近若干交易日以减少短期反转噪声。"
+      },
+      {
+        "name": "vol_window",
+        "default": "60",
+        "description": "逆波动率加权所用的滚动波动率窗口天数。"
+      },
+      {
+        "name": "top_fraction",
+        "default": "0.5",
+        "description": "按动量保留的标的池前半组比例（同时要求绝对动量大于 0）。"
+      },
+      {
+        "name": "max_asset_weight",
+        "default": "0.4",
+        "description": "单个资产的权重上限约束。"
+      }
+    ]
+  }
+}

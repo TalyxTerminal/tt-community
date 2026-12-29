@@ -1,0 +1,109 @@
+{
+  "id": "minervini-trend-template",
+  "module": "market",
+  "category": "screener",
+  "official": true,
+  "featured": 51,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us",
+    "cn"
+  ],
+  "tags": [
+    "trend",
+    "momentum",
+    "minervini",
+    "stage-2",
+    "sma",
+    "formula"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Minervini Trend Template",
+      "summary": "Classic Stage-2 uptrend formula: bullish 50/150/200 SMA alignment, rising 200D SMA, within 25% of 52W high, and top-30% 6M relative strength."
+    },
+    "zh-CN": {
+      "title": "米勒维尼二阶段趋势模板",
+      "summary": "经典成长股二阶段趋势公式：收盘站上 50/150/200 日多头排列均线、200 日线走高、距 52 周高点回撤不超 25% 且半年相对强度前 30%。"
+    }
+  },
+  "ruleSnippet": "close > sma50 > sma150 > sma200 (20D rising)\nclose >= 0.75 * high252 AND >= 1.30 * low252\nRS(126D) top 30% · not halted",
+  "dataRequirements": {
+    "en": "At least 260 trading days of split-adjusted daily OHLCV bars for US or CN equities.",
+    "zh-CN": "至少 260 个交易日的复权日线 OHLCV 行情（适用于美股或 A 股）。"
+  },
+  "extraPackages": [],
+  "params": {
+    "en": [
+      {
+        "name": "MA stack",
+        "default": "50 / 150 / 200",
+        "description": "Close above 50-day SMA, with 50D > 150D > 200D moving averages."
+      },
+      {
+        "name": "200D slope window",
+        "default": "20 bars",
+        "description": "200-day SMA must be higher than its value 20 trading days earlier (~1 month)."
+      },
+      {
+        "name": "52-week range bounds",
+        "default": ">= 1.30 * low252, >= 0.75 * high252",
+        "description": "At least 30% above 252-day low and within 25% of 252-day high."
+      },
+      {
+        "name": "RS percentile",
+        "default": "rank(change(close, 126)) >= 0.70",
+        "description": "Cross-sectional 6-month return percentile rank in the top 30%."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "均线多头排列",
+        "default": "50 / 150 / 200",
+        "description": "收盘价站上 50 日均线，且满足 SMA50 > SMA150 > SMA200。"
+      },
+      {
+        "name": "200 日线趋势窗口",
+        "default": "20 个交易日",
+        "description": "当前 200 日均线高于 20 个交易日之前（约 1 个月持续走高）。"
+      },
+      {
+        "name": "52 周高低点位置",
+        "default": ">= 1.30 * low252 且 >= 0.75 * high252",
+        "description": "较 252 日低点至少上涨 30%，且距 252 日高点回撤不超过 25%。"
+      },
+      {
+        "name": "半年相对强度分位",
+        "default": "rank(change(close, 126)) >= 0.70",
+        "description": "126 个交易日涨幅位于全市场横截面排名前 30%。"
+      }
+    ]
+  },
+  "payload": {
+    "name": "Minervini Trend Template",
+    "mode": "formula",
+    "scope": {
+      "kind": "market",
+      "market": "US"
+    },
+    "timeframe": "1d",
+    "formula": "close > sma(close, 50) and sma(close, 50) > sma(close, 150) and sma(close, 150) > sma(close, 200) and sma(close, 200) > ref(sma(close, 200), 20) and close >= 1.30 * lowest(low, 252) and close >= 0.75 * highest(high, 252) and rank(change(close, 126)) >= 0.70 and not halted",
+    "sortBy": "rank(change(close, 126))",
+    "sortDir": "desc",
+    "groupBy": "industry",
+    "columns": [
+      "pct",
+      "turnover",
+      "change(close, 126)",
+      "rank(change(close, 126))"
+    ]
+  }
+}

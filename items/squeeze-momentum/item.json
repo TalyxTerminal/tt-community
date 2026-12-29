@@ -1,0 +1,77 @@
+{
+  "id": "squeeze-momentum",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "squeeze_momentum"
+  },
+  "files": [
+    {
+      "path": "items/squeeze-momentum/files/squeeze_momentum.py",
+      "sha256": "1b49c8f5bf4284e9e6126260ea6b4c47aeedb8203827e2abbbf8163e70ce8ce4",
+      "size": 3248
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "bb_length",
+        "default": "20",
+        "description": "Lookback period for the Bollinger Bands basis and standard deviation."
+      },
+      {
+        "name": "bb_mult",
+        "default": "2.0",
+        "description": "Standard deviation multiplier for the Bollinger Bands."
+      },
+      {
+        "name": "kc_length",
+        "default": "20",
+        "description": "Lookback period for the Keltner Channel and linear regression momentum."
+      },
+      {
+        "name": "kc_mult",
+        "default": "1.5",
+        "description": "Range multiplier for the Keltner Channel envelope."
+      },
+      {
+        "name": "use_true_range",
+        "default": "true",
+        "description": "Use True Range instead of simple High-Low range for Keltner Channel width."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "bb_length",
+        "default": "20",
+        "description": "布林带中轨与标准差的计算周期。"
+      },
+      {
+        "name": "bb_mult",
+        "default": "2.0",
+        "description": "布林带标准差倍数。"
+      },
+      {
+        "name": "kc_length",
+        "default": "20",
+        "description": "肯特纳通道与线性回归动量的计算周期。"
+      },
+      {
+        "name": "kc_mult",
+        "default": "1.5",
+        "description": "肯特纳通道波幅倍数。"
+      },
+      {
+        "name": "use_true_range",
+        "default": "true",
+        "description": "肯特纳通道是否使用真实波幅（True Range）而非单纯高低点差。"
+      }
+    ]
+  }
+}

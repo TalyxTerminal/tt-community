@@ -1,0 +1,128 @@
+{
+  "id": "ashare-pit-quality-value",
+  "module": "quant",
+  "category": "strategy",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "Free China A-share daily bars (Sina/Baostock) and PIT fundamentals/shares (Eastmoney F10 / Baostock) for 15 CSI 300 blue-chip stocks and CN:000300.SH benchmark.",
+    "zh-CN": "需 15 只沪深 300 蓝筹股与基准 CN:000300.SH 的免费 A 股日线（新浪/Baostock）及 PIT 财报与股本数据（东财 F10 / Baostock）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "strategy",
+    "name": "A-Share PIT Quality-Value Rotation",
+    "entry": "strategy.py",
+    "data": {
+      "symbols": [
+        "CN:600519.SH",
+        "CN:601318.SH",
+        "CN:600036.SH",
+        "CN:600900.SH",
+        "CN:600276.SH",
+        "CN:600887.SH",
+        "CN:600309.SH",
+        "CN:601088.SH",
+        "CN:600030.SH",
+        "CN:601899.SH",
+        "CN:000858.SZ",
+        "CN:000333.SZ",
+        "CN:000651.SZ",
+        "CN:002415.SZ",
+        "CN:300750.SZ"
+      ],
+      "timeframe": "1d",
+      "since": "2020-01-01",
+      "until": "latest",
+      "filingDateMode": "statutory_lag"
+    },
+    "params": {
+      "top_n": 5,
+      "min_roe": 0.1,
+      "max_pe": 50.0,
+      "invest": 0.95
+    },
+    "run": {
+      "capital": 1000000,
+      "currency": "CNY",
+      "maxPosition": 1.0,
+      "fill": "nextOpen",
+      "shorting": "off",
+      "benchmark": {
+        "kind": "symbol",
+        "symbol": "CN:000300.SH"
+      },
+      "riskFree": {
+        "basis": "zero"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "items/ashare-pit-quality-value/files/strategy.py",
+      "sha256": "70c869ac8dd19c03a35116c6f8632615205a16cefad8c5c22a9bbb1e9b88be7d",
+      "size": 4171
+    }
+  ],
+  "methodology": {
+    "en": {
+      "universe": "15 liquid CSI 300 representative A-shares across consumer, financials, utilities, industrials, healthcare, and tech",
+      "period": "2020-01-01 to latest",
+      "timeframe": "1d (monthly rebalance on first trading day of each month)",
+      "costs": "CN A-share default 3 bps commission, statutory sell stamp duty, 100-share board lot, T+1 lock, and price limit enforcement",
+      "source": "Point-in-Time Quality (TTM ROE) + Value (TTM Earnings Yield) composite rank"
+    },
+    "zh-CN": {
+      "universe": "15 只沪深 300 高流动性蓝筹代表（覆盖消费、金融、公用事业、化工、能源、制造、医药与新能源）",
+      "period": "2020-01-01 至最新",
+      "timeframe": "日线（每月首个交易日收盘选股、次日开盘调仓）",
+      "costs": "A 股默认万三佣金、法定卖出印花税、100 股整手、T+1 锁仓与涨跌停板校验",
+      "source": "无未来 PIT 质量（TTM ROE）与价值（TTM 盈利收益率 1/PE）等权综合排名"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "top_n",
+        "default": "5",
+        "description": "Number of highest-ranked stocks held equally each month."
+      },
+      {
+        "name": "min_roe",
+        "default": "0.1",
+        "description": "Minimum TTM ROE decimal threshold (0.10 = 10%) required for eligibility."
+      },
+      {
+        "name": "max_pe",
+        "default": "50.0",
+        "description": "Maximum positive TTM P/E multiple allowed for eligibility."
+      },
+      {
+        "name": "invest",
+        "default": "0.95",
+        "description": "Total target equity weight distributed equally across selected names."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "top_n",
+        "default": "5",
+        "description": "每月等权持有的最高评分蓝筹股数量。"
+      },
+      {
+        "name": "min_roe",
+        "default": "0.1",
+        "description": "入池最低 TTM ROE 门槛（小数口径，0.10 表示 10%）。"
+      },
+      {
+        "name": "max_pe",
+        "default": "50.0",
+        "description": "入池允许的最高正向 TTM 市盈率上限。"
+      },
+      {
+        "name": "invest",
+        "default": "0.95",
+        "description": "分配到入选标的的总目标仓位比例。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "pit-quality-value-composite",
+  "module": "quant",
+  "category": "signal",
+  "official": true,
+  "featured": 3,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us",
+    "cn"
+  ],
+  "tags": [
+    "fundamentals",
+    "pit",
+    "quality",
+    "value",
+    "composite",
+    "formula"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "PIT Quality-Value Composite Factor",
+      "summary": "Equal-weighted cross-sectional rank combining strictly point-in-time TTM ROE (quality) and TTM earnings yield 1 / PE (value) on a liquid 15-stock US large-cap pool."
+    },
+    "zh-CN": {
+      "title": "PIT 质量价值复合因子",
+      "summary": "公式模式复合基本面因子：用严格无未来点时财务字段将 TTM ROE（质量）与盈利收益率 1 / PE（价值）横截面等权排名合成，默认 15 只高流动性美股大盘池。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily bars and SEC EDGAR point-in-time financials/shares (configure contact email in Market Sources -> SEC) for 15 US large-cap equities; also runs directly on CN A-shares via free Eastmoney F10 / Baostock.",
+    "zh-CN": "需 15 只美股大盘股的免费 Yahoo 日线与 SEC EDGAR 无未来财报/股本数据（在 Market 来源中填写联系邮箱即可免费拉取）；也可直接切换至 A 股使用东财 F10 / Baostock 免费财报。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "signal",
+    "name": "PIT Quality-Value Composite Factor",
+    "mode": "formula",
+    "formula": "0.5 * CSRank($roe_ttm) + 0.5 * CSRank(1 / $pe_ttm)",
+    "data": {
+      "symbols": [
+        "US:AAPL",
+        "US:MSFT",
+        "US:NVDA",
+        "US:AMZN",
+        "US:GOOGL",
+        "US:META",
+        "US:JPM",
+        "US:V",
+        "US:MA",
+        "US:UNH",
+        "US:JNJ",
+        "US:PG",
+        "US:HD",
+        "US:COST",
+        "US:XOM"
+      ],
+      "timeframe": "1d",
+      "since": "2019-01-01",
+      "until": "latest",
+      "adjustment": "split_dividend",
+      "filingDateMode": "strict"
+    },
+    "run": {
+      "holding": 20,
+      "delay": 1,
+      "groups": 5,
+      "returnClock": "next_open_to_next_open",
+      "costBps": 5.0,
+      "portfolioMode": "long_only",
+      "extremes": "mad3",
+      "scale": "none"
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "15 liquid US large-cap equities across tech, financials, healthcare, consumer, and energy",
+      "period": "2019-01-01 to latest",
+      "timeframe": "1d (20-bar holding period, 1-bar delay, next-open-to-next-open returns)",
+      "costs": "5 bps one-way transaction cost, long-only 5-quantile evaluation",
+      "source": "Joel Greenblatt Magic Formula / Novy-Marx Quality-Value PIT composite"
+    },
+    "zh-CN": {
+      "universe": "15 只跨科技、金融、医疗、消费与能源的高流动性美股大盘股代表池",
+      "period": "2019-01-01 至最新",
+      "timeframe": "日线（持有 20 个交易日、延迟 1 根、次日开盘到次日开盘收益）",
+      "costs": "单边 5 bps 交易成本，5 分位纯多头分层检验",
+      "source": "经典 Quality-Value 质量价值复合因子（严格无未来 PIT 财务口径）"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "formula",
+        "default": "0.5 * CSRank($roe_ttm) + 0.5 * CSRank(1 / $pe_ttm)",
+        "description": "Equal-weighted cross-sectional rank of PIT TTM ROE and TTM earnings yield (1 / P/E)."
+      },
+      {
+        "name": "holding",
+        "default": "20",
+        "description": "Forward holding horizon in trading days aligned with slower fundamental turnover."
+      },
+      {
+        "name": "groups",
+        "default": "5",
+        "description": "Number of cross-sectional quantile portfolios for monotonicity testing."
+      },
+      {
+        "name": "filingDateMode",
+        "default": "strict",
+        "description": "Enforces real filing-date availability (knownAt <= bar close) with zero lookahead."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "formula",
+        "default": "0.5 * CSRank($roe_ttm) + 0.5 * CSRank(1 / $pe_ttm)",
+        "description": "无未来 TTM ROE 与 TTM 盈利收益率（1 / 市盈率）的等权横截面分位排名合成。"
+      },
+      {
+        "name": "holding",
+        "default": "20",
+        "description": "与低频基本面换手相匹配的持有期（20 个交易日）。"
+      },
+      {
+        "name": "groups",
+        "default": "5",
+        "description": "用于检验因子单调性的横截面分层组数。"
+      },
+      {
+        "name": "filingDateMode",
+        "default": "strict",
+        "description": "严格按真实财报公告日（knownAt <= 收盘时刻）生效，杜绝未来函数。"
+      }
+    ]
+  }
+}

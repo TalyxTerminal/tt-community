@@ -1,0 +1,5 @@
+# PIT Quality-Value Composite Factor (Formula Mode)
+# Combines strictly point-in-time TTM ROE (quality) and TTM earnings yield 1 / PE (value).
+# Negative-earnings firms have $pe_ttm = NaN in TALYX's canonical PIT catalog and are cleanly excluded.
+
+0.5 * CSRank($roe_ttm) + 0.5 * CSRank(1 / $pe_ttm)

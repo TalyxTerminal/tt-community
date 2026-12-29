@@ -1,0 +1,77 @@
+name: Third-Party Module Lead
+description: Submit a public third-party TALYX module repository and GitHub Release for review.
+title: "[Module] <module-name>"
+labels:
+  - third-party-module
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to submit a **full third-party TALYX module** hosted in your own public repository.
+        For lightweight indicators, strategies, signals, allocations, or screeners, please open a Pull Request under `items/` instead.
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Public Repository URL
+      description: Full GitHub URL of your module repository.
+      placeholder: https://github.com/your-handle/talyx-module-example
+    validations:
+      required: true
+
+  - type: input
+    id: release_version
+    attributes:
+      label: Release Tag / Version
+      description: Public GitHub Release tag (strict SemVer, e.g. v1.0.0) with attached module .zip archive.
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: min_platform_version
+    attributes:
+      label: Minimum Compatible TALYX Version
+      description: Lowest TALYX platform version tested with this release.
+      placeholder: 0.3.0
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: Open-Source License (SPDX)
+      description: SPDX license identifier of your repository.
+      placeholder: MIT / Apache-2.0 / BSD-3-Clause
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Module Summary & Capabilities
+      description: What does the module provide (workspace panels, data sources, tools, views)? Who is it for?
+      placeholder: Concise description of features and target markets/asset classes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies_and_network
+    attributes:
+      label: Extra Dependencies & Network / External Access
+      description: List any extra Python/npm packages, external API endpoints, local services, or API keys required.
+      placeholder: "Python packages: none\nExternal hosts: api.example.com (read-only HTTPS)\nCredentials: optional API key"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checklist
+      options:
+        - label: Module manifest (`talyx.module.json`) follows manifestVersion 5 and was tested locally via TALYX Installed → Install….
+          required: true
+        - label: GitHub Release attaches the packaged `.zip` archive and 16:9 bitmap preview image(s).
+          required: true
+        - label: Source code is public, contains no obfuscated binaries, and declares all network/credential requirements clearly.
+          required: true

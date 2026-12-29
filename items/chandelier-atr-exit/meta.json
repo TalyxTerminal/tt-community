@@ -1,0 +1,100 @@
+{
+  "id": "chandelier-atr-exit",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "chandelier",
+    "atr",
+    "trailing-stop",
+    "volatility",
+    "trend"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Chandelier ATR Exit",
+      "summary": "ATR-based trailing stop hung from rolling highest highs and lowest lows with automatic long/short regime flips."
+    },
+    "zh-CN": {
+      "title": "吊灯 ATR 动态追踪止损",
+      "summary": "基于滚动最高/最低价加减 N 倍 ATR 构建的吊灯追踪止损线，自动随趋势棘轮抬升并标出多空翻转点。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "chandelier_atr_exit"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "length",
+        "default": "22",
+        "description": "Lookback period for the rolling extreme price."
+      },
+      {
+        "name": "atr_length",
+        "default": "22",
+        "description": "Wilder ATR smoothing period."
+      },
+      {
+        "name": "mult",
+        "default": "3.0",
+        "description": "ATR distance multiplier separating the trailing stop from the rolling extreme."
+      },
+      {
+        "name": "use_close",
+        "default": "true",
+        "description": "Measure rolling extremes from closing prices instead of bar highs/lows."
+      },
+      {
+        "name": "show_labels",
+        "default": "true",
+        "description": "Display Buy and Sell badges at regime reversals."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "length",
+        "default": "22",
+        "description": "滚动极值（最高价/最低价）的计算回溯周期。"
+      },
+      {
+        "name": "atr_length",
+        "default": "22",
+        "description": "Wilder 真实波幅均值（ATR）周期。"
+      },
+      {
+        "name": "mult",
+        "default": "3.0",
+        "description": "追踪止损线偏离极值的 ATR 倍数。"
+      },
+      {
+        "name": "use_close",
+        "default": "true",
+        "description": "是否使用收盘价计算滚动极值，关闭则使用最高/最低价。"
+      },
+      {
+        "name": "show_labels",
+        "default": "true",
+        "description": "是否在多空翻转位置显示 Buy / Sell 标签。"
+      }
+    ]
+  }
+}

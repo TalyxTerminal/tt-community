@@ -1,0 +1,161 @@
+{
+  "id": "vol-targeted-cta-trend",
+  "module": "quant",
+  "category": "strategy",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us",
+    "crypto"
+  ],
+  "tags": [
+    "cta",
+    "trend",
+    "volatility-targeting",
+    "multi-asset",
+    "etf"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Volatility-Targeted Multi-Asset CTA Trend",
+      "summary": "Multi-horizon EMA trend ensemble across SPY, QQQ, TLT, and GLD with ex-ante covariance portfolio volatility targeting (12% annualized) and automatic deleveraging."
+    },
+    "zh-CN": {
+      "title": "目标波动率多资产 CTA 趋势组合",
+      "summary": "跨股债金多资产 ETF（SPY、QQQ、TLT、GLD）多周期均线趋势共振，结合组合协方差年化目标波动率（12%）动态缩仓控险。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily adjusted bars for US:SPY, US:QQQ, US:TLT, and US:GLD (at least 200 trading days for slow EMA warmup).",
+    "zh-CN": "需 US:SPY、US:QQQ、US:TLT、US:GLD 免费 Yahoo 日线复权数据（至少 200 个交易日完成长周期 EMA 预热）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "strategy",
+    "name": "Volatility-Targeted Multi-Asset CTA Trend",
+    "entry": "strategy.py",
+    "data": {
+      "symbols": [
+        "US:SPY",
+        "US:QQQ",
+        "US:TLT",
+        "US:GLD"
+      ],
+      "timeframe": "1d",
+      "since": "2018-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "target_vol_pct": 12.0,
+      "vol_window": 60,
+      "rebalance_every": 5,
+      "max_gross": 0.98,
+      "max_asset_weight": 0.45,
+      "allow_short": false
+    },
+    "run": {
+      "capital": 100000,
+      "currency": "USD",
+      "maxPosition": 1.0,
+      "fill": "nextOpen",
+      "shorting": "off",
+      "benchmark": {
+        "kind": "equal"
+      },
+      "riskFree": {
+        "basis": "zero"
+      }
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "US:SPY, US:QQQ, US:TLT, US:GLD (4 cross-asset ETFs)",
+      "period": "2018-01-01 to latest",
+      "timeframe": "1d (weekly rebalance every 5 bars)",
+      "costs": "US equity default commission and 2 bps half-spread, next-open rebalance",
+      "source": "Institutional time-series momentum (TSMOM) with ex-ante covariance volatility scaling"
+    },
+    "zh-CN": {
+      "universe": "US:SPY、US:QQQ、US:TLT、US:GLD（4 只跨资产 ETF）",
+      "period": "2018-01-01 至最新",
+      "timeframe": "日线（每 5 个交易日再平衡）",
+      "costs": "美股默认佣金与单边 2 bps 价差，次日开盘调仓",
+      "source": "机构级多周期时间序列动量（TSMOM）与事前协方差波动率目标缩放"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "target_vol_pct",
+        "default": "12.0",
+        "description": "Target annualized portfolio volatility in percent."
+      },
+      {
+        "name": "vol_window",
+        "default": "60",
+        "description": "Trailing trading-day window for realized volatility and covariance estimation."
+      },
+      {
+        "name": "rebalance_every",
+        "default": "5",
+        "description": "Rebalance cadence in bars (default 5 trading days)."
+      },
+      {
+        "name": "max_gross",
+        "default": "0.98",
+        "description": "Maximum total gross exposure across all assets."
+      },
+      {
+        "name": "max_asset_weight",
+        "default": "0.45",
+        "description": "Per-asset absolute weight cap before portfolio volatility scaling."
+      },
+      {
+        "name": "allow_short",
+        "default": "false",
+        "description": "Allow negative trend weights when run.shorting is enabled."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "target_vol_pct",
+        "default": "12.0",
+        "description": "组合年化目标波动率（%）。"
+      },
+      {
+        "name": "vol_window",
+        "default": "60",
+        "description": "估计个股波动率与资产协方差矩阵的滚动窗口天数。"
+      },
+      {
+        "name": "rebalance_every",
+        "default": "5",
+        "description": "再平衡周期（交易日数，默认每 5 个交易日）。"
+      },
+      {
+        "name": "max_gross",
+        "default": "0.98",
+        "description": "全组合总敞口上限。"
+      },
+      {
+        "name": "max_asset_weight",
+        "default": "0.45",
+        "description": "单个资产在波动率缩放前的绝对权重上限。"
+      },
+      {
+        "name": "allow_short",
+        "default": "false",
+        "description": "是否允许在下跌趋势中做空（需同时在运行设置开启做空）。"
+      }
+    ]
+  }
+}

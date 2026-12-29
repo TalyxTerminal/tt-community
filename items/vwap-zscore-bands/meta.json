@@ -1,0 +1,122 @@
+{
+  "id": "vwap-zscore-bands",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal",
+    "us",
+    "crypto"
+  ],
+  "tags": [
+    "vwap",
+    "z-score",
+    "standard-deviation",
+    "bands",
+    "volume"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "VWAP Z-Score Bands",
+      "summary": "Session-anchored VWAP centerline with +/-1, +/-2, and +/-3 volume-weighted standard deviation channels, translucent fills, and Z-score readout."
+    },
+    "zh-CN": {
+      "title": "VWAP 标准差通道",
+      "summary": "按日/周/月会话自动锚定的成交量加权均价（VWAP）中轴，叠加 ±1σ / ±2σ / ±3σ 成交量加权标准差通道与浅色分层填充。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars with volume data on any timeframe",
+    "zh-CN": "任意周期的含成交量 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "vwap_zscore_bands"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "anchor",
+        "default": "Auto",
+        "description": "VWAP reset anchor: Auto (Daily on intraday, Weekly on daily, Monthly on weekly+), D, W, or M."
+      },
+      {
+        "name": "show_band_1",
+        "default": "true",
+        "description": "Toggle the +/-1 sigma standard deviation channel."
+      },
+      {
+        "name": "mult_1",
+        "default": "1.0",
+        "description": "Standard deviation multiplier for the first band pair."
+      },
+      {
+        "name": "show_band_2",
+        "default": "true",
+        "description": "Toggle the +/-2 sigma standard deviation channel."
+      },
+      {
+        "name": "mult_2",
+        "default": "2.0",
+        "description": "Standard deviation multiplier for the second band pair."
+      },
+      {
+        "name": "show_band_3",
+        "default": "true",
+        "description": "Toggle the +/-3 sigma standard deviation channel."
+      },
+      {
+        "name": "mult_3",
+        "default": "3.0",
+        "description": "Standard deviation multiplier for the third band pair."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "anchor",
+        "default": "Auto",
+        "description": "VWAP 重置锚定周期：Auto（日内按日、日线按周、周线按月自动适配）或手动选择 D / W / M。"
+      },
+      {
+        "name": "show_band_1",
+        "default": "true",
+        "description": "是否显示 ±1σ 标准差通道。"
+      },
+      {
+        "name": "mult_1",
+        "default": "1.0",
+        "description": "第一层标准差通道倍数。"
+      },
+      {
+        "name": "show_band_2",
+        "default": "true",
+        "description": "是否显示 ±2σ 标准差通道。"
+      },
+      {
+        "name": "mult_2",
+        "default": "2.0",
+        "description": "第二层标准差通道倍数。"
+      },
+      {
+        "name": "show_band_3",
+        "default": "true",
+        "description": "是否显示 ±3σ 标准差通道。"
+      },
+      {
+        "name": "mult_3",
+        "default": "3.0",
+        "description": "第三层标准差通道倍数。"
+      }
+    ]
+  }
+}

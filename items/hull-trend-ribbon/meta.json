@@ -1,0 +1,90 @@
+{
+  "id": "hull-trend-ribbon",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "hull",
+    "hma",
+    "trend",
+    "ribbon",
+    "moving-average"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Hull Trend Ribbon",
+      "summary": "Dual Hull Moving Average (HMA and lagged HMA) forming a low-lag, green/red color-filled trend ribbon."
+    },
+    "zh-CN": {
+      "title": "赫尔双均线趋势云带",
+      "summary": "由赫尔均线（HMA）及其滞后均线构成低延迟趋势云带，随趋势多空自动切换红绿填充并标注翻转点。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "hull_trend_ribbon"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "src",
+        "default": "close",
+        "description": "Price source for the Hull Moving Average."
+      },
+      {
+        "name": "length",
+        "default": "55",
+        "description": "Lookback period for the Hull Moving Average."
+      },
+      {
+        "name": "lag_bars",
+        "default": "2",
+        "description": "Bar offset used to build the trailing edge of the ribbon."
+      },
+      {
+        "name": "show_flips",
+        "default": "true",
+        "description": "Plot circle markers whenever the fast and slow Hull lines cross."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "src",
+        "default": "close",
+        "description": "赫尔均线使用的价格源。"
+      },
+      {
+        "name": "length",
+        "default": "55",
+        "description": "赫尔均线的计算周期。"
+      },
+      {
+        "name": "lag_bars",
+        "default": "2",
+        "description": "慢线相对主赫尔均线的滞后 K 线根数。"
+      },
+      {
+        "name": "show_flips",
+        "default": "true",
+        "description": "是否在快慢赫尔均线交叉翻转处绘制圆点标记。"
+      }
+    ]
+  }
+}

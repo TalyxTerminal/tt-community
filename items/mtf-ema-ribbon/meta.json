@@ -1,0 +1,90 @@
+{
+  "id": "mtf-ema-ribbon",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "mtf",
+    "multi-timeframe",
+    "ema",
+    "ribbon",
+    "trend"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Multi-Timeframe EMA Ribbon",
+      "summary": "Overlays a higher-timeframe fast/medium/slow EMA trend cloud onto the current chart using non-repainting security alignment."
+    },
+    "zh-CN": {
+      "title": "多周期 EMA 趋势云带",
+      "summary": "通过无未来函数跨周期调用，在当前图表叠加可配置或自动匹配大周期的快中慢三线 EMA 趋势云带。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe (automatically loads higher-timeframe bars for the same symbol)",
+    "zh-CN": "任意周期的 OHLCV K 线数据（自动加载同标的大周期 K 线）"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "mtf_ema_ribbon"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "htf",
+        "default": "",
+        "description": "Higher timeframe (e.g. 240, D, W). Leave blank to auto-select one tier above the chart timeframe."
+      },
+      {
+        "name": "fast_length",
+        "default": "9",
+        "description": "Fast EMA period evaluated on the higher timeframe."
+      },
+      {
+        "name": "mid_length",
+        "default": "21",
+        "description": "Medium EMA period evaluated on the higher timeframe."
+      },
+      {
+        "name": "slow_length",
+        "default": "34",
+        "description": "Slow EMA period evaluated on the higher timeframe."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "htf",
+        "default": "",
+        "description": "指定大周期（如 240、D、W）；留空时根据当前图表周期自动向上匹配高一级别周期。"
+      },
+      {
+        "name": "fast_length",
+        "default": "9",
+        "description": "在大周期上计算的快线 EMA 周期。"
+      },
+      {
+        "name": "mid_length",
+        "default": "21",
+        "description": "在大周期上计算的中线 EMA 周期。"
+      },
+      {
+        "name": "slow_length",
+        "default": "34",
+        "description": "在大周期上计算的慢线 EMA 周期。"
+      }
+    ]
+  }
+}

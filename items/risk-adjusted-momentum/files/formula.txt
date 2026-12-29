@@ -1,0 +1,5 @@
+# Risk-Adjusted Skip-5 Momentum (Formula Mode)
+# 60-day momentum excluding the most recent 5-day short-term reversal window,
+# scaled by trailing 60-day realized daily return volatility and ranked cross-sectionally.
+
+CSRank((Ref($close, 5) / Ref($close, 60) - 1) / (Std($close / Ref($close, 1) - 1, 60) + 1e-6))

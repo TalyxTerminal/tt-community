@@ -1,0 +1,111 @@
+{
+  "id": "high-roe-quality-value",
+  "module": "market",
+  "category": "screener",
+  "official": true,
+  "featured": 50,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us"
+  ],
+  "tags": [
+    "value",
+    "quality",
+    "roe",
+    "pe",
+    "fundamentals",
+    "conditions"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "High ROE Quality Value",
+      "summary": "Screen US equities with positive P/E (TTM) up to 18x and ROE (TTM) at or above 15%, grouped by industry."
+    },
+    "zh-CN": {
+      "title": "高 ROE 质量价值选股",
+      "summary": "筛选美股中市盈率（TTM）介于 0 至 18 倍且净资产收益率（TTM）不低于 15% 的标的，按行业分组排序。"
+    }
+  },
+  "ruleSnippet": "Scope: US equities (1D)\npe_ttm between 0..18  AND  roe_ttm >= 0.15\nSort: roe_ttm desc · Group: industry",
+  "dataRequirements": {
+    "en": "US equity daily bars and point-in-time TTM financials & shares (e.g., Yahoo Finance + SEC EDGAR or Sharadar).",
+    "zh-CN": "美股日线行情以及 TTM 财务与股本数据（如 Yahoo Finance + SEC EDGAR 或 Sharadar）。"
+  },
+  "extraPackages": [],
+  "params": {
+    "en": [
+      {
+        "name": "pe_ttm",
+        "default": "0 .. 18",
+        "description": "Trailing twelve-month price-to-earnings multiple range (excludes negative-earnings names)."
+      },
+      {
+        "name": "roe_ttm",
+        "default": ">= 0.15",
+        "description": "Trailing twelve-month return on equity in decimal form (0.15 = 15%)."
+      },
+      {
+        "name": "groupBy",
+        "default": "industry",
+        "description": "Groups matched equities by industry for peer comparison."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "pe_ttm",
+        "default": "0 .. 18",
+        "description": "滚动十二个月市盈率区间（自然剔除亏损公司）。"
+      },
+      {
+        "name": "roe_ttm",
+        "default": ">= 0.15",
+        "description": "滚动十二个月净资产收益率，采用小数口径（0.15 即 15%）。"
+      },
+      {
+        "name": "groupBy",
+        "default": "industry",
+        "description": "按行业分组展示结果，便于同行业横向对比。"
+      }
+    ]
+  },
+  "payload": {
+    "name": "High ROE Quality Value",
+    "mode": "conditions",
+    "scope": {
+      "kind": "market",
+      "market": "US"
+    },
+    "timeframe": "1d",
+    "conditions": [
+      {
+        "field": "pe_ttm",
+        "op": "between",
+        "lo": 0,
+        "hi": 18,
+        "label": "P/E (TTM) between 0 and 18"
+      },
+      {
+        "field": "roe_ttm",
+        "op": ">=",
+        "rhs": 0.15,
+        "label": "ROE (TTM) >= 15%"
+      }
+    ],
+    "sortBy": "roe_ttm",
+    "sortDir": "desc",
+    "groupBy": "industry",
+    "columns": [
+      "pe_ttm",
+      "roe_ttm",
+      "market_cap"
+    ]
+  }
+}

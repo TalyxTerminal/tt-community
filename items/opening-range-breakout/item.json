@@ -1,0 +1,77 @@
+{
+  "id": "opening-range-breakout",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars on intraday or daily/weekly timeframes",
+    "zh-CN": "分钟线、小时线或日线/周线 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "opening_range_breakout"
+  },
+  "files": [
+    {
+      "path": "items/opening-range-breakout/files/opening_range_breakout.py",
+      "sha256": "accad60ece92c41126e5d72b149bd0429dba667798b0205a51278542040cd8df",
+      "size": 4996
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "anchor",
+        "default": "Auto",
+        "description": "Session boundary reset: Auto (Daily on intraday, Weekly on daily, Monthly on weekly+), D, W, or M."
+      },
+      {
+        "name": "or_bars",
+        "default": "2",
+        "description": "Number of initial bars in each session used to establish the opening range."
+      },
+      {
+        "name": "show_ext_1x",
+        "default": "true",
+        "description": "Display +/-1x range-width breakout targets."
+      },
+      {
+        "name": "show_ext_2x",
+        "default": "true",
+        "description": "Display +/-2x range-width breakout targets."
+      },
+      {
+        "name": "show_breakouts",
+        "default": "true",
+        "description": "Mark the first closing breakout above OR High or below OR Low per session."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "anchor",
+        "default": "Auto",
+        "description": "会话重置周期：Auto（日内按日、日线按周、周线按月自动适配）或手动指定 D / W / M。"
+      },
+      {
+        "name": "or_bars",
+        "default": "2",
+        "description": "每个会话用于界定开盘区间的初始 K 线根数。"
+      },
+      {
+        "name": "show_ext_1x",
+        "default": "true",
+        "description": "是否显示上下 ±1 倍区间宽度的延伸目标线。"
+      },
+      {
+        "name": "show_ext_2x",
+        "default": "true",
+        "description": "是否显示上下 ±2 倍区间宽度的延伸目标线。"
+      },
+      {
+        "name": "show_breakouts",
+        "default": "true",
+        "description": "是否在每个会话首次收盘突破上下轨时标注箭头信号。"
+      }
+    ]
+  }
+}

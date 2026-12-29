@@ -1,0 +1,67 @@
+{
+  "id": "mtf-ema-ribbon",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe (automatically loads higher-timeframe bars for the same symbol)",
+    "zh-CN": "任意周期的 OHLCV K 线数据（自动加载同标的大周期 K 线）"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "mtf_ema_ribbon"
+  },
+  "files": [
+    {
+      "path": "items/mtf-ema-ribbon/files/mtf_ema_ribbon.py",
+      "sha256": "5780e54a25f2944e7fd3b907f0d0e823c0a37711ae3342b57b39d6d08aceb916",
+      "size": 2907
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "htf",
+        "default": "",
+        "description": "Higher timeframe (e.g. 240, D, W). Leave blank to auto-select one tier above the chart timeframe."
+      },
+      {
+        "name": "fast_length",
+        "default": "9",
+        "description": "Fast EMA period evaluated on the higher timeframe."
+      },
+      {
+        "name": "mid_length",
+        "default": "21",
+        "description": "Medium EMA period evaluated on the higher timeframe."
+      },
+      {
+        "name": "slow_length",
+        "default": "34",
+        "description": "Slow EMA period evaluated on the higher timeframe."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "htf",
+        "default": "",
+        "description": "指定大周期（如 240、D、W）；留空时根据当前图表周期自动向上匹配高一级别周期。"
+      },
+      {
+        "name": "fast_length",
+        "default": "9",
+        "description": "在大周期上计算的快线 EMA 周期。"
+      },
+      {
+        "name": "mid_length",
+        "default": "21",
+        "description": "在大周期上计算的中线 EMA 周期。"
+      },
+      {
+        "name": "slow_length",
+        "default": "34",
+        "description": "在大周期上计算的慢线 EMA 周期。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "high-roe-quality-value",
+  "module": "market",
+  "category": "screener",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "US equity daily bars and point-in-time TTM financials & shares (e.g., Yahoo Finance + SEC EDGAR or Sharadar).",
+    "zh-CN": "美股日线行情以及 TTM 财务与股本数据（如 Yahoo Finance + SEC EDGAR 或 Sharadar）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "name": "High ROE Quality Value",
+    "mode": "conditions",
+    "scope": {
+      "kind": "market",
+      "market": "US"
+    },
+    "timeframe": "1d",
+    "conditions": [
+      {
+        "field": "pe_ttm",
+        "op": "between",
+        "lo": 0,
+        "hi": 18,
+        "label": "P/E (TTM) between 0 and 18"
+      },
+      {
+        "field": "roe_ttm",
+        "op": ">=",
+        "rhs": 0.15,
+        "label": "ROE (TTM) >= 15%"
+      }
+    ],
+    "sortBy": "roe_ttm",
+    "sortDir": "desc",
+    "groupBy": "industry",
+    "columns": [
+      "pe_ttm",
+      "roe_ttm",
+      "market_cap"
+    ]
+  },
+  "files": [],
+  "params": {
+    "en": [
+      {
+        "name": "pe_ttm",
+        "default": "0 .. 18",
+        "description": "Trailing twelve-month price-to-earnings multiple range (excludes negative-earnings names)."
+      },
+      {
+        "name": "roe_ttm",
+        "default": ">= 0.15",
+        "description": "Trailing twelve-month return on equity in decimal form (0.15 = 15%)."
+      },
+      {
+        "name": "groupBy",
+        "default": "industry",
+        "description": "Groups matched equities by industry for peer comparison."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "pe_ttm",
+        "default": "0 .. 18",
+        "description": "滚动十二个月市盈率区间（自然剔除亏损公司）。"
+      },
+      {
+        "name": "roe_ttm",
+        "default": ">= 0.15",
+        "description": "滚动十二个月净资产收益率，采用小数口径（0.15 即 15%）。"
+      },
+      {
+        "name": "groupBy",
+        "default": "industry",
+        "description": "按行业分组展示结果，便于同行业横向对比。"
+      }
+    ]
+  }
+}

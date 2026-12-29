@@ -1,0 +1,5 @@
+# Amihud 20-Day Illiquidity Factor (Formula Mode)
+# Measures 20-day rolling average price impact: |daily_return| / dollar_volume ($amount).
+# Higher values indicate higher illiquidity (larger price move per unit of turnover).
+
+CSRank(Mean(Abs($close / Ref($close, 1) - 1) / ($amount + 1), 20))

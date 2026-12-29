@@ -1,0 +1,109 @@
+{
+  "id": "risk-adjusted-momentum",
+  "module": "quant",
+  "category": "signal",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "Free daily adjusted OHLCV bars for any multi-asset cross-section (defaults to 15 liquid US large-cap equities on Yahoo Finance; works identically on CN A-shares or crypto).",
+    "zh-CN": "仅需任意多标的日线复权收盘价（默认 15 只免费 Yahoo 美股大盘股，可直接切换至 A 股或加密币池）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "signal",
+    "name": "Risk-Adjusted Skip-5 Momentum",
+    "mode": "formula",
+    "formula": "CSRank((Ref($close, 5) / Ref($close, 60) - 1) / (Std($close / Ref($close, 1) - 1, 60) + 1e-6))",
+    "data": {
+      "symbols": [
+        "US:AAPL",
+        "US:MSFT",
+        "US:NVDA",
+        "US:AMZN",
+        "US:GOOGL",
+        "US:META",
+        "US:JPM",
+        "US:V",
+        "US:MA",
+        "US:UNH",
+        "US:JNJ",
+        "US:PG",
+        "US:HD",
+        "US:COST",
+        "US:XOM"
+      ],
+      "timeframe": "1d",
+      "since": "2019-01-01",
+      "until": "latest",
+      "adjustment": "split_dividend"
+    },
+    "run": {
+      "holding": 10,
+      "delay": 1,
+      "groups": 5,
+      "returnClock": "next_open_to_next_open",
+      "costBps": 5.0,
+      "portfolioMode": "auto",
+      "extremes": "mad3",
+      "scale": "none"
+    }
+  },
+  "files": [
+    {
+      "path": "items/risk-adjusted-momentum/files/formula.txt",
+      "sha256": "dd08632a71a12392a6eb0b8db2387d99e5343aba97a93fc3e30bdfe0e032e9bd",
+      "size": 312
+    }
+  ],
+  "methodology": {
+    "en": {
+      "universe": "15 liquid US large-cap stocks (default); universal across US/CN/Crypto multi-symbol universes",
+      "period": "2019-01-01 to latest",
+      "timeframe": "1d (10-bar holding period, 1-bar delay, next-open-to-next-open returns)",
+      "costs": "5 bps one-way trading cost, auto portfolio mode (long-short on US, long-only on CN/Crypto spot)",
+      "source": "Sharpe-scaled intermediate momentum skipping 1-week microstructure reversal"
+    },
+    "zh-CN": {
+      "universe": "默认 15 只高流动性美股大盘股；通用于美股、A 股与加密多标的池",
+      "period": "2019-01-01 至最新",
+      "timeframe": "日线（持有 10 个交易日、延迟 1 根、次日开盘到次日开盘收益）",
+      "costs": "单边 5 bps 交易成本，自动适配多空/纯多头模式",
+      "source": "剔除近 1 周短期反转的夏普比率化中期动量因子"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "formula",
+        "default": "CSRank((Ref($close, 5) / Ref($close, 60) - 1) / (Std($close / Ref($close, 1) - 1, 60) + 1e-6))",
+        "description": "60-day return skipping last 5 bars divided by 60-day daily return standard deviation, cross-sectionally ranked."
+      },
+      {
+        "name": "holding",
+        "default": "10",
+        "description": "Forward holding window in trading days."
+      },
+      {
+        "name": "groups",
+        "default": "5",
+        "description": "Cross-sectional quantile buckets."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "formula",
+        "default": "CSRank((Ref($close, 5) / Ref($close, 60) - 1) / (Std($close / Ref($close, 1) - 1, 60) + 1e-6))",
+        "description": "剔除近 5 日的 60 日动量除以 60 日日收益率标准差后的横截面分位排名。"
+      },
+      {
+        "name": "holding",
+        "default": "10",
+        "description": "前瞻持有周期（交易日数）。"
+      },
+      {
+        "name": "groups",
+        "default": "5",
+        "description": "横截面分层组数。"
+      }
+    ]
+  }
+}

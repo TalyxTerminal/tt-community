@@ -1,0 +1,134 @@
+{
+  "id": "turtle-atr-breakout",
+  "module": "quant",
+  "category": "strategy",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "Free Binance spot daily bars for binance:BTC/USDT (or any liquid crypto spot / Dukascopy FX daily series).",
+    "zh-CN": "需 binance:BTC/USDT 免费币安现货日线数据（或切换其他高流动性加密现货 / 公共外汇日线）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "strategy",
+    "name": "Turtle Donchian ATR Breakout",
+    "entry": "strategy.py",
+    "data": {
+      "symbols": [
+        "binance:BTC/USDT"
+      ],
+      "timeframe": "1d",
+      "since": "2020-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "entry_window": 20,
+      "exit_window": 10,
+      "atr_window": 20,
+      "risk_pct": 1.5,
+      "stop_atr": 2.0,
+      "max_weight": 0.95
+    },
+    "run": {
+      "capital": 10000,
+      "currency": "USDT",
+      "maxPosition": 1.0,
+      "fill": "nextOpen",
+      "shorting": "off",
+      "benchmark": {
+        "kind": "hold"
+      },
+      "riskFree": {
+        "basis": "zero"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "items/turtle-atr-breakout/files/strategy.py",
+      "sha256": "42294c409a1bb1da2ae68654210a6dc203838693e75163b3c3d644bd1ea5c6b5",
+      "size": 4038
+    }
+  ],
+  "methodology": {
+    "en": {
+      "universe": "binance:BTC/USDT spot (default); adaptable to crypto spot/perp or FX majors",
+      "period": "2020-01-01 to latest",
+      "timeframe": "1d",
+      "costs": "Crypto spot default 0.10% fee and 1 bps half-spread, next-open entries with intrabar OHLC trailing stop",
+      "source": "Richard Dennis & William Eckhardt, Turtle Trading System 1 (adapted long-only spot with ATR trailing stop)"
+    },
+    "zh-CN": {
+      "universe": "默认 binance:BTC/USDT 现货；可平滑切换至加密永续或主要外汇品种",
+      "period": "2020-01-01 至最新",
+      "timeframe": "日线",
+      "costs": "加密现货默认 0.10% 手续费与单边 1 bps 价差，次日开盘入场并按盘中 OHLC 触发追踪止损",
+      "source": "海龟交易法则 System 1（20/10 唐奇安突破 + ATR 波动率定仓与追踪止损）"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "entry_window",
+        "default": "20",
+        "description": "Donchian upper-channel lookback bars for breakout entry."
+      },
+      {
+        "name": "exit_window",
+        "default": "10",
+        "description": "Donchian lower-channel lookback bars for trend exit."
+      },
+      {
+        "name": "atr_window",
+        "default": "20",
+        "description": "ATR lookback window for risk sizing and trailing stop distance."
+      },
+      {
+        "name": "risk_pct",
+        "default": "1.5",
+        "description": "Target equity risk per trade (%) over the initial ATR stop distance."
+      },
+      {
+        "name": "stop_atr",
+        "default": "2.0",
+        "description": "Trailing stop distance expressed as a multiple of ATR."
+      },
+      {
+        "name": "max_weight",
+        "default": "0.95",
+        "description": "Maximum position notional cap as a fraction of account equity."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "entry_window",
+        "default": "20",
+        "description": "触发突破做多的唐奇安上轨周期。"
+      },
+      {
+        "name": "exit_window",
+        "default": "10",
+        "description": "触发趋势平仓的唐奇安下轨周期。"
+      },
+      {
+        "name": "atr_window",
+        "default": "20",
+        "description": "用于动态定仓与追踪止损距离的 ATR 周期。"
+      },
+      {
+        "name": "risk_pct",
+        "default": "1.5",
+        "description": "单笔交易在初始止损距离下承受的最大净值风险百分比（%）。"
+      },
+      {
+        "name": "stop_atr",
+        "default": "2.0",
+        "description": "追踪止损距离对应的 ATR 倍数。"
+      },
+      {
+        "name": "max_weight",
+        "default": "0.95",
+        "description": "单笔持仓名义价值占账户净值的上限比例。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "auto-rsi-divergence",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "auto_rsi_divergence"
+  },
+  "files": [
+    {
+      "path": "items/auto-rsi-divergence/files/auto_rsi_divergence.py",
+      "sha256": "4f2d525e5699e6d880a562dbe82a633fcab99d43eda3c69dd8029dfc08a8f316",
+      "size": 8039
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "rsi_length",
+        "default": "14",
+        "description": "Wilder smoothing period for the RSI calculation."
+      },
+      {
+        "name": "pivot_left",
+        "default": "5",
+        "description": "Number of bars to the left required to define an RSI swing pivot."
+      },
+      {
+        "name": "pivot_right",
+        "default": "3",
+        "description": "Number of confirmation bars to the right of a swing pivot."
+      },
+      {
+        "name": "min_range",
+        "default": "5",
+        "description": "Minimum bar distance between two consecutive pivots for a valid divergence."
+      },
+      {
+        "name": "max_range",
+        "default": "60",
+        "description": "Maximum bar distance between two consecutive pivots for a valid divergence."
+      },
+      {
+        "name": "show_hidden",
+        "default": "false",
+        "description": "Also draw dashed trend-continuation hidden divergences."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "rsi_length",
+        "default": "14",
+        "description": "RSI 指标的 Wilder 平滑周期。"
+      },
+      {
+        "name": "pivot_left",
+        "default": "5",
+        "description": "判定 RSI 摆动拐点所需的左侧 K 线数。"
+      },
+      {
+        "name": "pivot_right",
+        "default": "3",
+        "description": "确认摆动拐点所需的右侧 K 线数。"
+      },
+      {
+        "name": "min_range",
+        "default": "5",
+        "description": "相邻两个拐点构成有效背离的最小间隔 K 线数。"
+      },
+      {
+        "name": "max_range",
+        "default": "60",
+        "description": "相邻两个拐点构成有效背离的最大间隔 K 线数。"
+      },
+      {
+        "name": "show_hidden",
+        "default": "false",
+        "description": "是否同时用虚线标注顺势隐藏背离。"
+      }
+    ]
+  }
+}

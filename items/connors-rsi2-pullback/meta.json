@@ -1,0 +1,147 @@
+{
+  "id": "connors-rsi2-pullback",
+  "module": "quant",
+  "category": "strategy",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us",
+    "cn"
+  ],
+  "tags": [
+    "mean-reversion",
+    "rsi",
+    "timing",
+    "pullback",
+    "long-only"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Connors RSI(2) Trend Pullback",
+      "summary": "Long-only single-asset timing strategy that buys extreme 2-day RSI oversold pullbacks above the 200-day SMA and exits when price reclaims the 5-day SMA."
+    },
+    "zh-CN": {
+      "title": "Connors 2 日 RSI 趋势回调择时",
+      "summary": "单标的纯多头择时策略：仅在价格站上 200 日均线且 2 日 RSI 跌破 10 时低吸，收盘重回 5 日均线上方平仓，并输出指标线供图表研究图层叠加。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily bars for US:SPY (or any liquid CN A-share ETF/stock via free Sina/Baostock daily bars); requires 200+ bars for SMA warmup.",
+    "zh-CN": "需 US:SPY 免费 Yahoo 日线数据（或替换任意 A 股宽基 ETF/个股免费日线）；需至少 200 个交易日完成长期均线预热。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "strategy",
+    "name": "Connors RSI(2) Trend Pullback",
+    "entry": "strategy.py",
+    "data": {
+      "symbols": [
+        "US:SPY"
+      ],
+      "timeframe": "1d",
+      "since": "2018-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "trend_window": 200,
+      "exit_window": 5,
+      "rsi_window": 2,
+      "rsi_entry": 10.0,
+      "invest": 0.95
+    },
+    "run": {
+      "capital": 100000,
+      "currency": "USD",
+      "maxPosition": 1.0,
+      "fill": "nextOpen",
+      "shorting": "off",
+      "benchmark": {
+        "kind": "hold"
+      },
+      "riskFree": {
+        "basis": "zero"
+      }
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "US:SPY (default); adaptable to single liquid US/CN equity ETFs",
+      "period": "2018-01-01 to latest",
+      "timeframe": "1d",
+      "costs": "US equity default commission and 2 bps half-spread, next-open execution; T+1 sellable-quantity aware for CN A-shares",
+      "source": "Larry Connors & Cesar Alvarez, Short Term Trading Strategies That Work (2-Period RSI)"
+    },
+    "zh-CN": {
+      "universe": "默认 US:SPY；可直接切换为单只高流动性美股或 A 股宽基 ETF",
+      "period": "2018-01-01 至最新",
+      "timeframe": "日线",
+      "costs": "美股默认佣金与单边 2 bps 价差，次日开盘成交；平仓前自动校验 A 股 T+1 可卖数量",
+      "source": "Larry Connors & Cesar Alvarez《Short Term Trading Strategies That Work》2 周期 RSI 回调策略"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "trend_window",
+        "default": "200",
+        "description": "Long-term SMA period defining the primary uptrend regime."
+      },
+      {
+        "name": "exit_window",
+        "default": "5",
+        "description": "Short-term SMA period used as the mean-reversion exit level."
+      },
+      {
+        "name": "rsi_window",
+        "default": "2",
+        "description": "Short-horizon RSI lookback window."
+      },
+      {
+        "name": "rsi_entry",
+        "default": "10.0",
+        "description": "Oversold RSI threshold below which a long pullback entry triggers."
+      },
+      {
+        "name": "invest",
+        "default": "0.95",
+        "description": "Target long portfolio weight when entering a pullback trade."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "trend_window",
+        "default": "200",
+        "description": "界定中长期多头趋势的简单移动平均周期。"
+      },
+      {
+        "name": "exit_window",
+        "default": "5",
+        "description": "均值回归获利了结所参考的短期均线周期。"
+      },
+      {
+        "name": "rsi_window",
+        "default": "2",
+        "description": "超短线 RSI 计算周期。"
+      },
+      {
+        "name": "rsi_entry",
+        "default": "10.0",
+        "description": "触发多头抄底买入的 RSI 超卖阈值。"
+      },
+      {
+        "name": "invest",
+        "default": "0.95",
+        "description": "触发入场信号时的目标多头仓位比例。"
+      }
+    ]
+  }
+}

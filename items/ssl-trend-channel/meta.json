@@ -1,0 +1,79 @@
+{
+  "id": "ssl-trend-channel",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "ssl",
+    "channel",
+    "trend",
+    "moving-average"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "SSL Trend Channel",
+      "summary": "High/low moving-average channel whose upper and lower lines cross and invert fill colors on directional trend flips."
+    },
+    "zh-CN": {
+      "title": "SSL 高低均线趋势通道",
+      "summary": "由最高价均线与最低价均线交叉翻转形成的 SSL 趋势通道，附带多空填色与方向切换圆点。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "ssl_trend_channel"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "length",
+        "default": "20",
+        "description": "Lookback period for the high and low moving averages."
+      },
+      {
+        "name": "ma_type",
+        "default": "SMA",
+        "description": "Moving average type used for the channel boundaries (SMA or EMA)."
+      },
+      {
+        "name": "show_flips",
+        "default": "true",
+        "description": "Plot circle markers whenever the SSL channel flips direction."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "length",
+        "default": "20",
+        "description": "最高价均线与最低价均线的计算周期。"
+      },
+      {
+        "name": "ma_type",
+        "default": "SMA",
+        "description": "通道上下轨使用的均线类型（SMA 或 EMA）。"
+      },
+      {
+        "name": "show_flips",
+        "default": "true",
+        "description": "是否在通道多空翻转处显示圆点标记。"
+      }
+    ]
+  }
+}

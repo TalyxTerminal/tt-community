@@ -1,0 +1,116 @@
+{
+  "id": "perp-funding-oi-crowding",
+  "module": "quant",
+  "category": "signal",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "Free Binance USDT perpetual daily bars, funding rates, and open interest history for 8 major crypto perpetual contracts.",
+    "zh-CN": "需 8 个主流币安 U 本位永续合约的免费日线、历史资金费率与未平仓持仓量（Open Interest）数据。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "signal",
+    "name": "Perpetual Funding & Open Interest Crowding Reversal",
+    "mode": "formula",
+    "formula": "-0.5 * CSRank(Mean($funding_rate, 3)) - 0.5 * CSRank(Sign($funding_rate) * ($open_interest / Ref($open_interest, 5) - 1))",
+    "data": {
+      "symbols": [
+        "binance:BTC/USDT:USDT",
+        "binance:ETH/USDT:USDT",
+        "binance:BNB/USDT:USDT",
+        "binance:SOL/USDT:USDT",
+        "binance:XRP/USDT:USDT",
+        "binance:DOGE/USDT:USDT",
+        "binance:ADA/USDT:USDT",
+        "binance:AVAX/USDT:USDT"
+      ],
+      "timeframe": "1d",
+      "since": "2026-07-01",
+      "until": "latest",
+      "extras": [
+        "funding",
+        "open_interest"
+      ]
+    },
+    "run": {
+      "holding": 3,
+      "delay": 1,
+      "groups": 4,
+      "returnClock": "close_to_close",
+      "costBps": 5.0,
+      "portfolioMode": "long_short",
+      "includeFunding": true,
+      "extremes": "mad3",
+      "scale": "none"
+    }
+  },
+  "files": [
+    {
+      "path": "items/perp-funding-oi-crowding/files/formula.txt",
+      "sha256": "a38184343edc138d426db004777e39600759fc535b51bb5e45cb2767142261d7",
+      "size": 456
+    }
+  ],
+  "methodology": {
+    "en": {
+      "universe": "8 liquid Binance USDT-margined linear perpetual contracts (BTC, ETH, BNB, SOL, XRP, DOGE, ADA, AVAX)",
+      "period": "2026-07-01 to latest",
+      "timeframe": "1d (3-bar holding period, 1-bar delay, close-to-close returns)",
+      "costs": "5 bps one-way taker cost, real bidirectional perpetual funding settlement enabled (includeFunding=true)",
+      "source": "Crypto perpetual carry and leveraged crowding reversal combining funding rate and signed OI growth"
+    },
+    "zh-CN": {
+      "universe": "8 个高流动性币安 U 本位永续合约（BTC、ETH、BNB、SOL、XRP、DOGE、ADA、AVAX）",
+      "period": "2026-07-01 至最新",
+      "timeframe": "日线（持有 3 天、延迟 1 根、收盘到收盘收益）",
+      "costs": "单边 5 bps 吃单费率，并开启真实双向资金费率结算（includeFunding=true）",
+      "source": "加密永续资金费率息差与带符号未平仓量（OI）扩张拥挤反转模型"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "formula",
+        "default": "-0.5 * CSRank(Mean($funding_rate, 3)) - 0.5 * CSRank(Sign($funding_rate) * ($open_interest / Ref($open_interest, 5) - 1))",
+        "description": "Negative rank blend of 3-day average funding rate and funding-signed 5-day open interest growth."
+      },
+      {
+        "name": "holding",
+        "default": "3",
+        "description": "Short 3-day holding horizon suited to rapid crypto crowding mean-reversion."
+      },
+      {
+        "name": "groups",
+        "default": "4",
+        "description": "4 cross-sectional quartile buckets (2 perpetual contracts per quartile)."
+      },
+      {
+        "name": "includeFunding",
+        "default": "true",
+        "description": "Settles real historical perpetual funding cash flows inside quantile portfolio returns."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "formula",
+        "default": "-0.5 * CSRank(Mean($funding_rate, 3)) - 0.5 * CSRank(Sign($funding_rate) * ($open_interest / Ref($open_interest, 5) - 1))",
+        "description": "3 日平均资金费率排名与资金费率符号加权 5 日持仓量增速排名的反向等权合成。"
+      },
+      {
+        "name": "holding",
+        "default": "3",
+        "description": "3 日短周期持有期，匹配加密杠杆拥挤快速出清节奏。"
+      },
+      {
+        "name": "groups",
+        "default": "4",
+        "description": "4 分位横截面分组（默认 8 个合约每组 2 个）。"
+      },
+      {
+        "name": "includeFunding",
+        "default": "true",
+        "description": "在分层组合收益中精确结算真实历史资金费率收支。"
+      }
+    ]
+  }
+}

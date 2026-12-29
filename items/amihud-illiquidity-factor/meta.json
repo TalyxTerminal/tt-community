@@ -1,0 +1,135 @@
+{
+  "id": "amihud-illiquidity-factor",
+  "module": "quant",
+  "category": "signal",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "cn",
+    "us"
+  ],
+  "tags": [
+    "liquidity",
+    "amihud",
+    "microstructure",
+    "cross-sectional",
+    "formula"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Amihud 20-Day Illiquidity Factor",
+      "summary": "Cross-sectional rank of 20-day rolling absolute daily return divided by dollar volume ($amount), measuring price impact per unit of trading turnover."
+    },
+    "zh-CN": {
+      "title": "Amihud 20 日非流动性因子",
+      "summary": "公式模式经典微观结构因子：计算 20 日滚动日收益率绝对值除以成交额（$amount）的横截面非流动性排名，默认覆盖 15 只 A 股代表池并兼容美股。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free daily OHLCV bars for 15 China A-share stocks (Sina/Baostock) or any multi-stock US equity universe via Yahoo Finance ($amount automatically uses real turnover when present, else close * volume).",
+    "zh-CN": "需 15 只 A 股免费日线数据（新浪/Baostock）或任意美股多标的日线（$amount 优先使用真实成交额，缺省时自动以收盘价乘成交量计算）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "signal",
+    "name": "Amihud 20-Day Illiquidity Factor",
+    "mode": "formula",
+    "formula": "CSRank(Mean(Abs($close / Ref($close, 1) - 1) / ($amount + 1), 20))",
+    "data": {
+      "symbols": [
+        "CN:600519.SH",
+        "CN:601318.SH",
+        "CN:600036.SH",
+        "CN:600276.SH",
+        "CN:600887.SH",
+        "CN:600309.SH",
+        "CN:600900.SH",
+        "CN:601899.SH",
+        "CN:000858.SZ",
+        "CN:000333.SZ",
+        "CN:000651.SZ",
+        "CN:002415.SZ",
+        "CN:002594.SZ",
+        "CN:300750.SZ",
+        "CN:300059.SZ"
+      ],
+      "timeframe": "1d",
+      "since": "2020-01-01",
+      "until": "latest",
+      "adjustment": "split_dividend"
+    },
+    "run": {
+      "holding": 10,
+      "delay": 1,
+      "groups": 5,
+      "returnClock": "next_open_to_next_open",
+      "costBps": 5.0,
+      "portfolioMode": "auto",
+      "includeStampDuty": true,
+      "enforcePriceLimits": true,
+      "extremes": "mad3",
+      "scale": "none"
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "15 liquid China A-share representative stocks (default); works directly on US equities",
+      "period": "2020-01-01 to latest",
+      "timeframe": "1d (10-bar holding period, 1-bar delay, next-open-to-next-open returns)",
+      "costs": "5 bps one-way fee, CN statutory sell stamp duty and price-limit lock enforcement enabled",
+      "source": "Yakov Amihud (2002), Illiquidity and Stock Returns: Cross-Section and Time-Series Effects"
+    },
+    "zh-CN": {
+      "universe": "默认 15 只中国 A 股代表标的池；可直接切换至美股多标的池",
+      "period": "2020-01-01 至最新",
+      "timeframe": "日线（持有 10 个交易日、延迟 1 根、次日开盘到次日开盘收益）",
+      "costs": "单边 5 bps 手续费，自动启用 A 股法定卖出印花税与涨跌停板成交约束",
+      "source": "Yakov Amihud (2002)《Illiquidity and Stock Returns》经典非流动性溢价指标"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "formula",
+        "default": "CSRank(Mean(Abs($close / Ref($close, 1) - 1) / ($amount + 1), 20))",
+        "description": "Cross-sectional rank of 20-day mean absolute daily return per unit of dollar trading volume."
+      },
+      {
+        "name": "holding",
+        "default": "10",
+        "description": "Forward holding period in trading days."
+      },
+      {
+        "name": "groups",
+        "default": "5",
+        "description": "Cross-sectional quantile count for monotonicity analysis."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "formula",
+        "default": "CSRank(Mean(Abs($close / Ref($close, 1) - 1) / ($amount + 1), 20))",
+        "description": "20 日滚动日收益率绝对值与成交额比值的均值横截面分位排名。"
+      },
+      {
+        "name": "holding",
+        "default": "10",
+        "description": "前瞻持有周期（交易日数）。"
+      },
+      {
+        "name": "groups",
+        "default": "5",
+        "description": "横截面分层组数。"
+      }
+    ]
+  }
+}

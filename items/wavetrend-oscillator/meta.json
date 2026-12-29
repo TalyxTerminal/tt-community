@@ -1,0 +1,99 @@
+{
+  "id": "wavetrend-oscillator",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "oscillator",
+    "momentum",
+    "overbought-oversold",
+    "crossover"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "WaveTrend Oscillator",
+      "summary": "Double-smoothed typical-price oscillator featuring WT1/WT2 lines, overbought/oversold zones, momentum histogram, and crossover dots."
+    },
+    "zh-CN": {
+      "title": "波浪趋势振荡器",
+      "summary": "基于典型价双重平滑计算的 WT1/WT2 通道，附带超买超卖区域、动量差值柱与金叉死叉圆点。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "wavetrend_oscillator"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "channel_length",
+        "default": "10",
+        "description": "EMA period for typical-price baseline and mean absolute deviation."
+      },
+      {
+        "name": "average_length",
+        "default": "21",
+        "description": "EMA smoothing period for the primary WT1 line."
+      },
+      {
+        "name": "signal_length",
+        "default": "4",
+        "description": "SMA smoothing period for the WT2 signal line."
+      },
+      {
+        "name": "ob_level_1",
+        "default": "60.0",
+        "description": "Outer overbought threshold."
+      },
+      {
+        "name": "os_level_1",
+        "default": "-60.0",
+        "description": "Outer oversold threshold."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "channel_length",
+        "default": "10",
+        "description": "典型价基准 EMA 与平均绝对偏差的平滑周期。"
+      },
+      {
+        "name": "average_length",
+        "default": "21",
+        "description": "主波浪线 WT1 的 EMA 平滑周期。"
+      },
+      {
+        "name": "signal_length",
+        "default": "4",
+        "description": "信号线 WT2 的 SMA 平滑周期。"
+      },
+      {
+        "name": "ob_level_1",
+        "default": "60.0",
+        "description": "外侧超买阈值。"
+      },
+      {
+        "name": "os_level_1",
+        "default": "-60.0",
+        "description": "外侧超卖阈值。"
+      }
+    ]
+  }
+}

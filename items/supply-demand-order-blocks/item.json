@@ -1,0 +1,87 @@
+{
+  "id": "supply-demand-order-blocks",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "supply_demand_order_blocks"
+  },
+  "files": [
+    {
+      "path": "items/supply-demand-order-blocks/files/supply_demand_order_blocks.py",
+      "sha256": "c3f09da5af2e354534592f3cd136599b6e3e06eb66bfb375bd15099ccab9c1c0",
+      "size": 9008
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "swing_length",
+        "default": "10",
+        "description": "Rolling high/low breakout lookback required to qualify an impulsive move."
+      },
+      {
+        "name": "impulse_atr",
+        "default": "0.6",
+        "description": "Minimum candle body size expressed as a multiple of 14-bar ATR."
+      },
+      {
+        "name": "candle_lookback",
+        "default": "15",
+        "description": "Maximum bars to search backward for the opposing origin candle."
+      },
+      {
+        "name": "body_only",
+        "default": "false",
+        "description": "Use only open-close body boundaries instead of full high-low wicks."
+      },
+      {
+        "name": "max_zones",
+        "default": "8",
+        "description": "Maximum active zones retained on each side (Demand and Supply)."
+      },
+      {
+        "name": "hide_mitigated",
+        "default": "false",
+        "description": "Remove zones once closed through instead of keeping them faded."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "swing_length",
+        "default": "10",
+        "description": "确认突破冲量所需的滚动高低点回溯周期。"
+      },
+      {
+        "name": "impulse_atr",
+        "default": "0.6",
+        "description": "冲量 K 线实体相对 14 周期 ATR 的最小倍数。"
+      },
+      {
+        "name": "candle_lookback",
+        "default": "15",
+        "description": "向前回溯寻找最后一根反向起始 K 线的最大根数。"
+      },
+      {
+        "name": "body_only",
+        "default": "false",
+        "description": "是否仅以起始 K 线实体而非完整上下影线作为区块边界。"
+      },
+      {
+        "name": "max_zones",
+        "default": "8",
+        "description": "需求侧与供给侧各自保留的最大活跃区块数量。"
+      },
+      {
+        "name": "hide_mitigated",
+        "default": "false",
+        "description": "收盘击穿区块后是否直接删除，默认转为淡色虚线保留。"
+      }
+    ]
+  }
+}

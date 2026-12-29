@@ -1,0 +1,47 @@
+{
+  "id": "impulse-macd",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "impulse_macd"
+  },
+  "files": [
+    {
+      "path": "items/impulse-macd/files/impulse_macd.py",
+      "sha256": "f93f0add0bafb33859245b6812c8bd04d7de805ef4dd31b89669df4962cc4e5a",
+      "size": 2803
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "ma_length",
+        "default": "34",
+        "description": "Smoothing period for the high/low SMMA deadband and zero-lag EMA."
+      },
+      {
+        "name": "signal_length",
+        "default": "9",
+        "description": "SMA smoothing period for the signal line."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "ma_length",
+        "default": "34",
+        "description": "高低点平滑均线静默带与零滞后双 EMA 的计算周期。"
+      },
+      {
+        "name": "signal_length",
+        "default": "9",
+        "description": "信号线的简单移动平均周期。"
+      }
+    ]
+  }
+}

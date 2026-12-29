@@ -1,0 +1,92 @@
+{
+  "id": "liquidity-sweep-levels",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal",
+    "crypto",
+    "fx"
+  ],
+  "tags": [
+    "liquidity",
+    "sweep",
+    "equal-highs",
+    "reversal",
+    "price-action"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Liquidity Sweep Levels",
+      "summary": "Tracks resting swing and equal high/low liquidity levels and flags wick-pierce reclaim sweep reversals."
+    },
+    "zh-CN": {
+      "title": "流动性扫损反转位",
+      "summary": "自动识别摆动高低点与等高/等低点流动性位置，在影线刺穿并收回时标注扫损反转信号。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "liquidity_sweep_levels"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "pivot_length",
+        "default": "5",
+        "description": "Left and right bars used to confirm swing high and swing low pools."
+      },
+      {
+        "name": "eq_tol_atr",
+        "default": "0.35",
+        "description": "ATR tolerance within which two swing highs or lows cluster into EQH/EQL."
+      },
+      {
+        "name": "max_levels",
+        "default": "8",
+        "description": "Maximum number of active horizontal liquidity lines kept per side."
+      },
+      {
+        "name": "show_pool_labels",
+        "default": "true",
+        "description": "Display BSL, SSL, EQH, and EQL tags on active resting liquidity lines."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "pivot_length",
+        "default": "5",
+        "description": "确认摆动高点与摆动低点流动性池所需的左右 K 线数。"
+      },
+      {
+        "name": "eq_tol_atr",
+        "default": "0.35",
+        "description": "判定两个相邻高低点构成等高点（EQH）或等低点（EQL）的 ATR 容差。"
+      },
+      {
+        "name": "max_levels",
+        "default": "8",
+        "description": "上下两侧各自保留的最大活跃流动性水平线数量。"
+      },
+      {
+        "name": "show_pool_labels",
+        "default": "true",
+        "description": "是否在未触发的水平线上标注 BSL / SSL / EQH / EQL。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "trend-filtered-risk-parity",
+  "module": "quant",
+  "category": "allocation",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us"
+  ],
+  "tags": [
+    "risk-parity",
+    "trend-filter",
+    "inverse-volatility",
+    "defensive",
+    "etf"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Trend-Filtered Inverse-Volatility Risk Parity",
+      "summary": "Monthly inverse-volatility allocation across SPY, QQQ, TLT, and GLD that automatically routes any risk asset trading below its 200-day moving average into SHY cash equivalents."
+    },
+    "zh-CN": {
+      "title": "趋势过滤逆波动率风险平价",
+      "summary": "月度逆波动率配权组合（SPY、QQQ、TLT、GLD）：自动检测每只风险资产相对长周期均线的趋势状态，跌破均线的风险资产权重即时切入短债 US:SHY 避险。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily adjusted bars for US:SPY, US:TLT, US:GLD, US:QQQ, and US:SHY (requires 252 trading days warmup).",
+    "zh-CN": "需 US:SPY、US:TLT、US:GLD、US:QQQ、US:SHY 免费 Yahoo 日线复权数据（需 252 个交易日预热）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "allocation",
+    "name": "Trend-Filtered Inverse-Volatility Risk Parity",
+    "mode": "code",
+    "entry": "allocation.py",
+    "data": {
+      "symbols": [
+        "US:SPY",
+        "US:TLT",
+        "US:GLD",
+        "US:QQQ",
+        "US:SHY"
+      ],
+      "timeframe": "1d",
+      "since": "2015-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "currency": "USD",
+      "frequency": "monthly",
+      "lookback": 252,
+      "benchmark": "US:SPY 60%, US:TLT 40%",
+      "risk_free": "zero",
+      "capital": 100000,
+      "vol_window": 60,
+      "trend_window": 200
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "Risk sleeve: US:SPY, US:QQQ, US:TLT, US:GLD; Defensive cash proxy: US:SHY",
+      "period": "2015-01-01 to latest",
+      "timeframe": "1d observations, monthly rebalance with 252-day causal return window",
+      "costs": "Default 5 bps one-way ETF rebalance cost",
+      "source": "Inverse-volatility risk parity overlaid with 200-day moving-average defensive cash switch"
+    },
+    "zh-CN": {
+      "universe": "风险资产：US:SPY、US:QQQ、US:TLT、US:GLD；防守现金替代：US:SHY",
+      "period": "2015-01-01 至最新",
+      "timeframe": "日线收益观测，月度再平衡（252 日严格因果滚动窗口）",
+      "costs": "默认单边 5 bps ETF 调仓费用",
+      "source": "逆波动率风险平价叠加 200 日长期均线防守切债模型"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "vol_window",
+        "default": "60",
+        "description": "Trailing observation window for estimating inverse-volatility risk weights."
+      },
+      {
+        "name": "trend_window",
+        "default": "200",
+        "description": "Long-term moving average window applied to each risk asset's cumulative wealth curve."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "vol_window",
+        "default": "60",
+        "description": "用于计算逆波动率权重的滚动观测窗口长度。"
+      },
+      {
+        "name": "trend_window",
+        "default": "200",
+        "description": "用于判断风险资产多空趋势的长期均线窗口长度。"
+      }
+    ]
+  }
+}

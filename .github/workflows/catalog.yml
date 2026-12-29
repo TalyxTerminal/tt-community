@@ -1,0 +1,82 @@
+name: Community Catalog Validate & Publish
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Validate catalog items
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate all items (schema, AST, Safe Markdown, bitmaps, private refs, checksums)
+        run: python scripts/build_catalog.py --validate-only
+
+  publish-catalog:
+    name: Build & publish catalog/index.json
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (full history for per-item itemCommit)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build catalog/index.json from committed main items
+        run: python scripts/build_catalog.py --no-write-items --item-commit git --out-index catalog/index.json
+
+      - name: Publish index.json to catalog branch
+        env:
+          MAIN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          WORK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$WORK_DIR"' EXIT
+
+          cp catalog/index.json "$WORK_DIR/index.json"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin catalog >/dev/null 2>&1; then
+            git fetch origin catalog:refs/remotes/origin/catalog
+            git checkout -B catalog origin/catalog
+          else
+            git checkout --orphan catalog
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          cp "$WORK_DIR/index.json" ./index.json
+          git add index.json
+          if git diff --cached --quiet; then
+            echo "catalog/index.json is unchanged; skipping push."
+          else
+            git commit -m "Update catalog index for ${MAIN_SHA:0:12}"
+            git push origin HEAD:refs/heads/catalog
+          fi

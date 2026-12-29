@@ -1,0 +1,14 @@
+# Enforce LF line endings on text assets so SHA-256 digests in catalog/index.json
+# stay identical across Windows, macOS, and Linux CI checkouts.
+* text=auto eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary

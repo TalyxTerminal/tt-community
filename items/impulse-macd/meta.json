@@ -1,0 +1,69 @@
+{
+  "id": "impulse-macd",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "macd",
+    "momentum",
+    "filter",
+    "oscillator"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Impulse MACD",
+      "summary": "Zero-zone filtered MACD built from high/low smoothed moving averages and a zero-lag double EMA to suppress sideways whip-saws."
+    },
+    "zh-CN": {
+      "title": "冲量零轴滤波 MACD",
+      "summary": "利用高低点平滑均线构建零轴静默带，结合零滞后双 EMA 过滤震荡期假交叉，突出有效趋势冲量。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "impulse_macd"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "ma_length",
+        "default": "34",
+        "description": "Smoothing period for the high/low SMMA deadband and zero-lag EMA."
+      },
+      {
+        "name": "signal_length",
+        "default": "9",
+        "description": "SMA smoothing period for the signal line."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "ma_length",
+        "default": "34",
+        "description": "高低点平滑均线静默带与零滞后双 EMA 的计算周期。"
+      },
+      {
+        "name": "signal_length",
+        "default": "9",
+        "description": "信号线的简单移动平均周期。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "perp-funding-trend-filter",
+  "module": "quant",
+  "category": "strategy",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "crypto"
+  ],
+  "tags": [
+    "perpetual",
+    "funding-rate",
+    "trend",
+    "crypto",
+    "risk-filter"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Perpetual Trend with Funding Crowding Filter",
+      "summary": "4-hour BTC USDT perpetual EMA trend strategy that continuously throttles leverage and blocks crowded chases whenever real 8-hour funding rates reach extremes."
+    },
+    "zh-CN": {
+      "title": "永续合约趋势与资金费率拥挤过滤",
+      "summary": "基于 4 小时 BTC USDT 永续合约的均线趋势策略：实时读取真实 8 小时资金费率，在多空极端拥挤时自动降仓并过滤追高/杀跌。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Binance linear perpetual 4h bars and settled 8h funding rates for binance:BTC/USDT:USDT.",
+    "zh-CN": "需 binance:BTC/USDT:USDT 免费币安 U 本位永续 4 小时 K 线及真实 8 小时资金费率数据。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "strategy",
+    "name": "Perpetual Trend with Funding Crowding Filter",
+    "entry": "strategy.py",
+    "data": {
+      "symbols": [
+        "binance:BTC/USDT:USDT"
+      ],
+      "timeframe": "4h",
+      "since": "2022-01-01",
+      "until": "latest",
+      "extras": [
+        "funding"
+      ]
+    },
+    "params": {
+      "fast_ema": 24,
+      "slow_ema": 96,
+      "base_weight": 0.8,
+      "caution_funding_bps": 2.0,
+      "extreme_funding_bps": 5.0,
+      "crowded_scale": 0.4,
+      "allow_short": true
+    },
+    "run": {
+      "capital": 10000,
+      "currency": "USDT",
+      "maxPosition": 1.5,
+      "fill": "nextOpen",
+      "shorting": "allowed",
+      "exchange": {
+        "leverage": 2.0,
+        "liquidation": true,
+        "maintenancePct": 0.5,
+        "stopTrigger": "last"
+      },
+      "costs": {
+        "feePct": 0.05,
+        "makerPct": 0.02,
+        "halfSpreadBps": 1.0,
+        "funding": true
+      },
+      "benchmark": {
+        "kind": "hold"
+      },
+      "riskFree": {
+        "basis": "zero"
+      }
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "binance:BTC/USDT:USDT linear perpetual",
+      "period": "2022-01-01 to latest",
+      "timeframe": "4h bars aligned with causal 8h settled funding rates",
+      "costs": "0.05% taker fee, 1 bps half-spread, real 8h funding settlement enabled",
+      "source": "Crypto perpetual trend-following with funding-rate crowding throttle"
+    },
+    "zh-CN": {
+      "universe": "binance:BTC/USDT:USDT U 本位永续合约",
+      "period": "2022-01-01 至最新",
+      "timeframe": "4 小时 K 线配合严格无未来 8 小时已结算资金费率",
+      "costs": "0.05% 吃单手续费、单边 1 bps 价差，并开启真实 8 小时资金费率结算",
+      "source": "加密永续趋势跟踪结合资金费率拥挤度动态降仓模型"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "fast_ema",
+        "default": "24",
+        "description": "Fast EMA period in 4h bars (approx. 4 days)."
+      },
+      {
+        "name": "slow_ema",
+        "default": "96",
+        "description": "Slow EMA period in 4h bars (approx. 16 days)."
+      },
+      {
+        "name": "base_weight",
+        "default": "0.8",
+        "description": "Normal target notional exposure relative to equity in uncrowded trends."
+      },
+      {
+        "name": "caution_funding_bps",
+        "default": "2.0",
+        "description": "Adverse 8h funding threshold (bps) at which exposure steps down to 70%."
+      },
+      {
+        "name": "extreme_funding_bps",
+        "default": "5.0",
+        "description": "Extreme 8h funding threshold (bps) that blocks fresh chases and trims open positions."
+      },
+      {
+        "name": "crowded_scale",
+        "default": "0.4",
+        "description": "Fraction of base_weight retained when an existing position faces extreme adverse funding."
+      },
+      {
+        "name": "allow_short",
+        "default": "true",
+        "description": "Enable symmetric short trend entries during downtrends."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "fast_ema",
+        "default": "24",
+        "description": "快速 EMA 周期（4 小时柱，约 4 天）。"
+      },
+      {
+        "name": "slow_ema",
+        "default": "96",
+        "description": "慢速 EMA 周期（4 小时柱，约 16 天）。"
+      },
+      {
+        "name": "base_weight",
+        "default": "0.8",
+        "description": "非拥挤趋势下的基准目标敞口比例。"
+      },
+      {
+        "name": "caution_funding_bps",
+        "default": "2.0",
+        "description": "不利资金费率警戒阈值（bps / 8h），触发后仓位降至 70%。"
+      },
+      {
+        "name": "extreme_funding_bps",
+        "default": "5.0",
+        "description": "极端资金费率拥挤阈值（bps / 8h），禁止新追单并将既有持仓降仓。"
+      },
+      {
+        "name": "crowded_scale",
+        "default": "0.4",
+        "description": "既有持仓遭遇极端不利资金费率时保留的仓位缩放系数。"
+      },
+      {
+        "name": "allow_short",
+        "default": "true",
+        "description": "是否在下跌趋势中开启对称做空。"
+      }
+    ]
+  }
+}

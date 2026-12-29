@@ -1,0 +1,99 @@
+{
+  "id": "dynamic-pivot-sr-zones",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "support-resistance",
+    "pivots",
+    "zones",
+    "price-action"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Dynamic Pivot S/R Zones",
+      "summary": "Clusters confirmed multi-swing highs and lows into adaptive horizontal support and resistance zones ranked by touch count and proximity."
+    },
+    "zh-CN": {
+      "title": "动态摆动支撑阻力区带",
+      "summary": "自动聚合成交密集的多重摆动高低点，按触碰次数与当前价格位置动态绘制关键支撑与阻力水平区带。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "dynamic_pivot_sr_zones"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "left_bars",
+        "default": "8",
+        "description": "Bars to the left required to confirm a swing pivot."
+      },
+      {
+        "name": "right_bars",
+        "default": "8",
+        "description": "Bars to the right required to confirm a swing pivot."
+      },
+      {
+        "name": "max_pivots",
+        "default": "28",
+        "description": "Rolling count of recent swing pivots included in clustering."
+      },
+      {
+        "name": "zone_width_atr",
+        "default": "0.6",
+        "description": "Maximum ATR distance used to merge nearby pivots into a single zone."
+      },
+      {
+        "name": "max_zones",
+        "default": "6",
+        "description": "Maximum number of top-ranked support/resistance zones displayed."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "left_bars",
+        "default": "8",
+        "description": "确认摆动点所需的左侧 K 线根数。"
+      },
+      {
+        "name": "right_bars",
+        "default": "8",
+        "description": "确认摆动点所需的右侧 K 线根数。"
+      },
+      {
+        "name": "max_pivots",
+        "default": "28",
+        "description": "参与区带聚类的近期摆动点滚动数量上限。"
+      },
+      {
+        "name": "zone_width_atr",
+        "default": "0.6",
+        "description": "合并相邻摆动点为同一水平区带的 ATR 宽度容差。"
+      },
+      {
+        "name": "max_zones",
+        "default": "6",
+        "description": "图表上最多展示的高优先级支撑/阻力区带数量。"
+      }
+    ]
+  }
+}

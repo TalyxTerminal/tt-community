@@ -1,0 +1,112 @@
+{
+  "id": "fvg-swing-structure",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal",
+    "crypto",
+    "fx"
+  ],
+  "tags": [
+    "fvg",
+    "market-structure",
+    "bos",
+    "choch",
+    "price-action"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Fair Value Gap & Swing Structure",
+      "summary": "Detects three-bar Fair Value Gaps extended until price mitigation alongside swing-pivot Break of Structure (BOS) and Change of Character (CHoCH) labels."
+    },
+    "zh-CN": {
+      "title": "公允价值缺口与摆动结构",
+      "summary": "自动绘制延伸至回补为止的三柱公允价值缺口（FVG）区域，并结合摆动高低点标注结构突破（BOS）与趋势转变（CHoCH）。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "fvg_swing_structure"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "swing_length",
+        "default": "5",
+        "description": "Left and right pivot lookback bars used to confirm swing highs and swing lows."
+      },
+      {
+        "name": "min_gap_atr",
+        "default": "0.25",
+        "description": "Minimum Fair Value Gap height as a fraction of 14-bar ATR."
+      },
+      {
+        "name": "mitigate_at_mid",
+        "default": "false",
+        "description": "Mark an FVG mitigated at its 50% midpoint rather than requiring a full fill."
+      },
+      {
+        "name": "max_active_fvg",
+        "default": "12",
+        "description": "Maximum number of live unmitigated FVG zones shown at once."
+      },
+      {
+        "name": "keep_mitigated",
+        "default": "10",
+        "description": "Number of recently mitigated FVG zones retained in faded style."
+      },
+      {
+        "name": "show_structure",
+        "default": "true",
+        "description": "Toggle BOS and CHoCH structure lines and labels."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "swing_length",
+        "default": "5",
+        "description": "确认摆动高低点所需的左右侧 K 线根数。"
+      },
+      {
+        "name": "min_gap_atr",
+        "default": "0.25",
+        "description": "有效 FVG 缺口的最小高度（以 14 周期 ATR 倍数衡量）。"
+      },
+      {
+        "name": "mitigate_at_mid",
+        "default": "false",
+        "description": "是否在价格回踩至缺口 50% 中轴时即视为回补，默认需完全填补。"
+      },
+      {
+        "name": "max_active_fvg",
+        "default": "12",
+        "description": "图表上同时保留的未回补 FVG 区域上限。"
+      },
+      {
+        "name": "keep_mitigated",
+        "default": "10",
+        "description": "回补后以淡色虚线保留的历史 FVG 数量。"
+      },
+      {
+        "name": "show_structure",
+        "default": "true",
+        "description": "是否显示 BOS 与 CHoCH 结构突破连线与标签。"
+      }
+    ]
+  }
+}

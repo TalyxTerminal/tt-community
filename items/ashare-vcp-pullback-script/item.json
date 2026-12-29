@@ -1,0 +1,83 @@
+{
+  "id": "ashare-vcp-pullback-script",
+  "module": "market",
+  "category": "screener",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "At least 150 trading days of adjusted CN A-share daily OHLCV bars (e.g., BaoStock or Tushare).",
+    "zh-CN": "至少 150 个交易日的 A 股复权日线 OHLCV 行情（如 BaoStock 或 Tushare）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "name": "A-Share VCP Low-Volume Pullback",
+    "mode": "script",
+    "scope": {
+      "kind": "market",
+      "market": "CN"
+    },
+    "timeframe": "1d",
+    "sortBy": "vol_contraction",
+    "sortDir": "asc",
+    "groupBy": "industry",
+    "columns": [
+      "vol_contraction",
+      "vol_ratio_3d",
+      "dist_sma20_pct",
+      "pct",
+      "turnover"
+    ]
+  },
+  "files": [
+    {
+      "path": "items/ashare-vcp-pullback-script/files/screen.py",
+      "sha256": "70e783c5db5ccfd849af013145c2a5d1718a9009d2c865987eed19811e8f5948",
+      "size": 3273
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "lookback_days",
+        "default": "150",
+        "description": "Bars loaded per stock via SCREEN header (covers 120-day SMA and prior 30-day volatility baseline)."
+      },
+      {
+        "name": "VOL_CONTRACTION_MAX",
+        "default": "0.75",
+        "description": "Maximum ratio of recent 10-day return volatility to the preceding 30-day volatility."
+      },
+      {
+        "name": "VOL3_TO_VOL20_MAX",
+        "default": "0.75",
+        "description": "Maximum ratio of recent 3-day average volume to 20-day average volume."
+      },
+      {
+        "name": "SMA20_BAND",
+        "default": "0.97 .. 1.04",
+        "description": "Allowed closing price band around SMA20 during the pullback."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "lookback_days",
+        "default": "150",
+        "description": "通过 SCREEN 头声明的历史回看天数，覆盖 120 日均线与前 30 日波动基线。"
+      },
+      {
+        "name": "VOL_CONTRACTION_MAX",
+        "default": "0.75",
+        "description": "近 10 日收益波动率与前 30 日波动率的最大比值上限。"
+      },
+      {
+        "name": "VOL3_TO_VOL20_MAX",
+        "default": "0.75",
+        "description": "近 3 日均量与 20 日均量的最大比值上限（确认缩量）。"
+      },
+      {
+        "name": "SMA20_BAND",
+        "default": "0.97 .. 1.04",
+        "description": "回踩时收盘价相对 20 日均线的允许偏离区间（-3% 至 +4%）。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "dynamic-pivot-sr-zones",
+  "module": "chart",
+  "category": "indicator",
+  "version": "1.0.0",
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "dynamic_pivot_sr_zones"
+  },
+  "files": [
+    {
+      "path": "items/dynamic-pivot-sr-zones/files/dynamic_pivot_sr_zones.py",
+      "sha256": "689b3ef5fd14af4e7926f32efdccd4e3445eb7f54ecda61b1c29b138cea73a9b",
+      "size": 6647
+    }
+  ],
+  "params": {
+    "en": [
+      {
+        "name": "left_bars",
+        "default": "8",
+        "description": "Bars to the left required to confirm a swing pivot."
+      },
+      {
+        "name": "right_bars",
+        "default": "8",
+        "description": "Bars to the right required to confirm a swing pivot."
+      },
+      {
+        "name": "max_pivots",
+        "default": "28",
+        "description": "Rolling count of recent swing pivots included in clustering."
+      },
+      {
+        "name": "zone_width_atr",
+        "default": "0.6",
+        "description": "Maximum ATR distance used to merge nearby pivots into a single zone."
+      },
+      {
+        "name": "max_zones",
+        "default": "6",
+        "description": "Maximum number of top-ranked support/resistance zones displayed."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "left_bars",
+        "default": "8",
+        "description": "确认摆动点所需的左侧 K 线根数。"
+      },
+      {
+        "name": "right_bars",
+        "default": "8",
+        "description": "确认摆动点所需的右侧 K 线根数。"
+      },
+      {
+        "name": "max_pivots",
+        "default": "28",
+        "description": "参与区带聚类的近期摆动点滚动数量上限。"
+      },
+      {
+        "name": "zone_width_atr",
+        "default": "0.6",
+        "description": "合并相邻摆动点为同一水平区带的 ATR 宽度容差。"
+      },
+      {
+        "name": "max_zones",
+        "default": "6",
+        "description": "图表上最多展示的高优先级支撑/阻力区带数量。"
+      }
+    ]
+  }
+}

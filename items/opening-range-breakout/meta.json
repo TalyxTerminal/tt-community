@@ -1,0 +1,102 @@
+{
+  "id": "opening-range-breakout",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us",
+    "crypto",
+    "fx"
+  ],
+  "tags": [
+    "orb",
+    "opening-range",
+    "breakout",
+    "targets",
+    "intraday"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Opening Range Breakout",
+      "summary": "Tracks each session's opening high/low range, midpoint, 1x and 2x extension targets, and first directional breakout signals across intraday and daily charts."
+    },
+    "zh-CN": {
+      "title": "开盘区间突破目标线",
+      "summary": "自动锁定每个交易会话开盘区间的上下边界与中轴，并延伸 1 倍/2 倍目标位与首次突破信号，兼顾分钟线与日线周期。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars on intraday or daily/weekly timeframes",
+    "zh-CN": "分钟线、小时线或日线/周线 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "opening_range_breakout"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "anchor",
+        "default": "Auto",
+        "description": "Session boundary reset: Auto (Daily on intraday, Weekly on daily, Monthly on weekly+), D, W, or M."
+      },
+      {
+        "name": "or_bars",
+        "default": "2",
+        "description": "Number of initial bars in each session used to establish the opening range."
+      },
+      {
+        "name": "show_ext_1x",
+        "default": "true",
+        "description": "Display +/-1x range-width breakout targets."
+      },
+      {
+        "name": "show_ext_2x",
+        "default": "true",
+        "description": "Display +/-2x range-width breakout targets."
+      },
+      {
+        "name": "show_breakouts",
+        "default": "true",
+        "description": "Mark the first closing breakout above OR High or below OR Low per session."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "anchor",
+        "default": "Auto",
+        "description": "会话重置周期：Auto（日内按日、日线按周、周线按月自动适配）或手动指定 D / W / M。"
+      },
+      {
+        "name": "or_bars",
+        "default": "2",
+        "description": "每个会话用于界定开盘区间的初始 K 线根数。"
+      },
+      {
+        "name": "show_ext_1x",
+        "default": "true",
+        "description": "是否显示上下 ±1 倍区间宽度的延伸目标线。"
+      },
+      {
+        "name": "show_ext_2x",
+        "default": "true",
+        "description": "是否显示上下 ±2 倍区间宽度的延伸目标线。"
+      },
+      {
+        "name": "show_breakouts",
+        "default": "true",
+        "description": "是否在每个会话首次收盘突破上下轨时标注箭头信号。"
+      }
+    ]
+  }
+}

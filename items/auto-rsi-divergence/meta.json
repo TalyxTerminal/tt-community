@@ -1,0 +1,109 @@
+{
+  "id": "auto-rsi-divergence",
+  "module": "chart",
+  "category": "indicator",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "universal"
+  ],
+  "tags": [
+    "rsi",
+    "divergence",
+    "oscillator",
+    "reversal"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Auto RSI Divergence",
+      "summary": "RSI oscillator that automatically detects swing pivots and draws regular and optional hidden bullish/bearish divergence lines and labels."
+    },
+    "zh-CN": {
+      "title": "RSI 自动背离检测",
+      "summary": "在 RSI 副图上自动识别摆动高低点，实时连线并标注常规顶背离、底背离及可选隐藏背离。"
+    }
+  },
+  "dataRequirements": {
+    "en": "OHLCV bars of any timeframe",
+    "zh-CN": "任意周期的 OHLCV K 线数据"
+  },
+  "extraPackages": [],
+  "payload": {
+    "slug": "auto_rsi_divergence"
+  },
+  "params": {
+    "en": [
+      {
+        "name": "rsi_length",
+        "default": "14",
+        "description": "Wilder smoothing period for the RSI calculation."
+      },
+      {
+        "name": "pivot_left",
+        "default": "5",
+        "description": "Number of bars to the left required to define an RSI swing pivot."
+      },
+      {
+        "name": "pivot_right",
+        "default": "3",
+        "description": "Number of confirmation bars to the right of a swing pivot."
+      },
+      {
+        "name": "min_range",
+        "default": "5",
+        "description": "Minimum bar distance between two consecutive pivots for a valid divergence."
+      },
+      {
+        "name": "max_range",
+        "default": "60",
+        "description": "Maximum bar distance between two consecutive pivots for a valid divergence."
+      },
+      {
+        "name": "show_hidden",
+        "default": "false",
+        "description": "Also draw dashed trend-continuation hidden divergences."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "rsi_length",
+        "default": "14",
+        "description": "RSI 指标的 Wilder 平滑周期。"
+      },
+      {
+        "name": "pivot_left",
+        "default": "5",
+        "description": "判定 RSI 摆动拐点所需的左侧 K 线数。"
+      },
+      {
+        "name": "pivot_right",
+        "default": "3",
+        "description": "确认摆动拐点所需的右侧 K 线数。"
+      },
+      {
+        "name": "min_range",
+        "default": "5",
+        "description": "相邻两个拐点构成有效背离的最小间隔 K 线数。"
+      },
+      {
+        "name": "max_range",
+        "default": "60",
+        "description": "相邻两个拐点构成有效背离的最大间隔 K 线数。"
+      },
+      {
+        "name": "show_hidden",
+        "default": "false",
+        "description": "是否同时用虚线标注顺势隐藏背离。"
+      }
+    ]
+  }
+}

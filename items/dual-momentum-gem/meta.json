@@ -1,0 +1,117 @@
+{
+  "id": "dual-momentum-gem",
+  "module": "quant",
+  "category": "strategy",
+  "official": true,
+  "featured": 2,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us"
+  ],
+  "tags": [
+    "momentum",
+    "rotation",
+    "etf",
+    "dual-momentum",
+    "multi-file"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "Global Equities Dual Momentum (GEM)",
+      "summary": "Multi-file monthly ETF rotation combining 12-month relative equity momentum (SPY vs VEU) with an absolute trend filter against SHY and defensive rotation into AGG."
+    },
+    "zh-CN": {
+      "title": "全球股票双动量轮动（GEM）",
+      "summary": "多文件月度 ETF 轮动策略：比较标普 500（SPY）与国际股票（VEU）12 个月相对动量，并以短债（SHY）作为绝对动量门槛，弱势期切换至综合债券（AGG）。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily adjusted bars for US:SPY, US:VEU, US:SHY, and US:AGG (at least 13 months of history for warmup).",
+    "zh-CN": "需 US:SPY、US:VEU、US:SHY、US:AGG 免费 Yahoo 日线复权数据（至少 13 个月历史以完成 252 日预热）。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "strategy",
+    "name": "Global Equities Dual Momentum (GEM)",
+    "entry": "main.py",
+    "data": {
+      "symbols": [
+        "US:SPY",
+        "US:VEU",
+        "US:SHY",
+        "US:AGG"
+      ],
+      "timeframe": "1d",
+      "since": "2018-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "lookback_bars": 252,
+      "target_weight": 0.98
+    },
+    "run": {
+      "capital": 100000,
+      "currency": "USD",
+      "maxPosition": 1.0,
+      "fill": "nextOpen",
+      "shorting": "off",
+      "benchmark": {
+        "kind": "symbol",
+        "symbol": "US:SPY"
+      },
+      "riskFree": {
+        "basis": "zero"
+      }
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "US:SPY (US equities), US:VEU (Ex-US equities), US:SHY (1-3Y Treasuries), US:AGG (US Aggregate Bond)",
+      "period": "2018-01-01 to latest",
+      "timeframe": "1d (monthly rebalance on first trading day of each month)",
+      "costs": "US equity default commission and half-spread (2 bps), next-open execution",
+      "source": "Gary Antonacci, Dual Momentum Investing (Global Equities Momentum)"
+    },
+    "zh-CN": {
+      "universe": "US:SPY（美股）、US:VEU（非美全球股）、US:SHY（短债门槛）、US:AGG（综合债券防守）",
+      "period": "2018-01-01 至最新",
+      "timeframe": "日线（每月首个交易日收盘决策、次日开盘成交）",
+      "costs": "美股默认佣金与单边 2 bps 价差，次日开盘成交",
+      "source": "Gary Antonacci《Dual Momentum Investing》经典 GEM 模型"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "lookback_bars",
+        "default": "252",
+        "description": "Trailing trading-day window used to compute 12-month total return."
+      },
+      {
+        "name": "target_weight",
+        "default": "0.98",
+        "description": "Portfolio capital fraction allocated to the single winning ETF each month."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "lookback_bars",
+        "default": "252",
+        "description": "计算 12 个月总回报的滚动交易日窗口长度。"
+      },
+      {
+        "name": "target_weight",
+        "default": "0.98",
+        "description": "每月配置到唯一胜出 ETF 的目标仓位比例。"
+      }
+    ]
+  }
+}

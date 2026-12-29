@@ -1,0 +1,144 @@
+{
+  "id": "all-weather-portfolio",
+  "module": "quant",
+  "category": "allocation",
+  "official": true,
+  "featured": null,
+  "version": "1.0.0",
+  "license": "MIT",
+  "minPlatformVersion": "0.3.0",
+  "author": {
+    "name": "TALYX",
+    "github": "TalyxTerminal"
+  },
+  "domains": [
+    "us"
+  ],
+  "tags": [
+    "all-weather",
+    "static-weights",
+    "multi-asset",
+    "etf",
+    "rebalance"
+  ],
+  "updatedAt": "2026-12-29",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "title": "All Weather Macro Portfolio",
+      "summary": "Classic Ray Dalio All Weather quarterly rebalanced ETF allocation: 30% SPY, 40% TLT, 15% IEF, 7.5% GLD, and 7.5% DBC with editable target weight parameters."
+    },
+    "zh-CN": {
+      "title": "全天候宏观资产配置（All Weather）",
+      "summary": "经典全天候季度再平衡 ETF 组合：30% US:SPY、40% US:TLT、15% US:IEF、7.5% US:GLD 与 7.5% US:DBC，支持在参数面板直接微调目标配比。"
+    }
+  },
+  "dataRequirements": {
+    "en": "Free Yahoo Finance daily split-and-dividend adjusted bars for US:SPY, US:TLT, US:IEF, US:GLD, and US:DBC.",
+    "zh-CN": "需 US:SPY、US:TLT、US:IEF、US:GLD、US:DBC 免费 Yahoo 日线分红拆股复权数据。"
+  },
+  "extraPackages": [],
+  "payload": {
+    "kind": "allocation",
+    "name": "All Weather Macro Portfolio",
+    "mode": "code",
+    "entry": "allocation.py",
+    "data": {
+      "symbols": [
+        "US:SPY",
+        "US:TLT",
+        "US:IEF",
+        "US:GLD",
+        "US:DBC"
+      ],
+      "timeframe": "1d",
+      "since": "2015-01-01",
+      "until": "latest"
+    },
+    "params": {
+      "currency": "USD",
+      "frequency": "quarterly",
+      "lookback": 60,
+      "benchmark": "US:SPY 60%, US:IEF 40%",
+      "risk_free": "zero",
+      "capital": 100000,
+      "w_spy": 0.3,
+      "w_tlt": 0.4,
+      "w_ief": 0.15,
+      "w_gld": 0.075,
+      "w_dbc": 0.075
+    }
+  },
+  "methodology": {
+    "en": {
+      "universe": "US:SPY (30%), US:TLT (40%), US:IEF (15%), US:GLD (7.5%), US:DBC (7.5%)",
+      "period": "2015-01-01 to latest",
+      "timeframe": "1d observations, quarterly rebalance against 60/40 (US:SPY / US:IEF) benchmark",
+      "costs": "Default 5 bps one-way ETF rebalance cost",
+      "source": "Ray Dalio / Bridgewater All Weather retail ETF proxy allocation"
+    },
+    "zh-CN": {
+      "universe": "US:SPY（30%）、US:TLT（40%）、US:IEF（15%）、US:GLD（7.5%）、US:DBC（7.5%）",
+      "period": "2015-01-01 至最新",
+      "timeframe": "日线收益观测，季度再平衡，对比经典 60/40（US:SPY / US:IEF）基准",
+      "costs": "默认单边 5 bps ETF 调仓交易费用",
+      "source": "Ray Dalio 全天候（All Weather）经典公开 ETF 替代配比"
+    }
+  },
+  "params": {
+    "en": [
+      {
+        "name": "w_spy",
+        "default": "0.3",
+        "description": "Target weight for US equities (US:SPY)."
+      },
+      {
+        "name": "w_tlt",
+        "default": "0.4",
+        "description": "Target weight for long-duration US Treasuries (US:TLT)."
+      },
+      {
+        "name": "w_ief",
+        "default": "0.15",
+        "description": "Target weight for intermediate US Treasuries (US:IEF)."
+      },
+      {
+        "name": "w_gld",
+        "default": "0.075",
+        "description": "Target weight for physical gold ETF (US:GLD)."
+      },
+      {
+        "name": "w_dbc",
+        "default": "0.075",
+        "description": "Target weight for broad commodities ETF (US:DBC)."
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "w_spy",
+        "default": "0.3",
+        "description": "美股宽基（US:SPY）目标权重。"
+      },
+      {
+        "name": "w_tlt",
+        "default": "0.4",
+        "description": "长期美债（US:TLT）目标权重。"
+      },
+      {
+        "name": "w_ief",
+        "default": "0.15",
+        "description": "中期美债（US:IEF）目标权重。"
+      },
+      {
+        "name": "w_gld",
+        "default": "0.075",
+        "description": "黄金（US:GLD）目标权重。"
+      },
+      {
+        "name": "w_dbc",
+        "default": "0.075",
+        "description": "大宗商品（US:DBC）目标权重。"
+      }
+    ]
+  }
+}

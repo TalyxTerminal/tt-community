@@ -1,0 +1,6 @@
+# Perpetual Funding & Open Interest Crowding Reversal (Formula Mode)
+# Contrarian crowding factor using causal $funding_rate and $open_interest:
+# - High positive funding + surging OI => overcrowded longs => low score (short candidate)
+# - Negative funding + surging OI => overcrowded shorts => high score (long / squeeze candidate)
+
+-0.5 * CSRank(Mean($funding_rate, 3)) - 0.5 * CSRank(Sign($funding_rate) * ($open_interest / Ref($open_interest, 5) - 1))
